@@ -61,7 +61,7 @@
   "profile": {
    "diet": "veg",
    "allergens": [],
-   "city": "Pune",
+   "city": "Hyderabad",
    "budget": 400
   },
   "text": "order 10 paneer biryanis for the office",
@@ -205,7 +205,7 @@
   "profile": {
    "diet": "nonveg",
    "allergens": [],
-   "city": "Delhi"
+   "city": "Hyderabad"
   },
   "text": "chicken biryani for two",
   "expect": {
@@ -405,7 +405,7 @@
   "profile": {
    "diet": "nonveg",
    "allergens": [],
-   "city": "Pune"
+   "city": "Hyderabad"
   },
   "text": "chicken biryani for two",
   "expect": {

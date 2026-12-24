@@ -1,15 +1,17 @@
 """Web API: accounts, profile and evaluation tokens."""
+import logging
 import secrets
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
-from . import commerce
+from . import agent, commerce
 from .auth import check_password, hash_password, hash_token
 from .db import Base, Session, User, engine
 from .mcp_server import mcp, mcp_app, user_for_header
@@ -179,6 +181,33 @@ def track(order_id: int, user: User = Depends(current_user)):
 @app.post("/api/orders/{order_id}/cancel")
 def cancel(order_id: int, user: User = Depends(current_user)):
     return commerce.cancel_order(user, order_id)
+
+
+# ---- Genie chat ----
+
+class Message(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+
+
+@app.post("/api/chat")
+def chat(body: Message, user: User = Depends(current_user),
+         creds: HTTPAuthorizationCredentials = Depends(bearer)):
+    try:
+        return agent.chat(user.id, creds.credentials, body.message)
+    except Exception:
+        logging.exception("Chat failed")
+        raise HTTPException(502, "Genie is unavailable. Please try again")
+
+
+@app.post("/api/chat/confirm")
+def chat_confirm(body: PlaceOrder, user: User = Depends(current_user),
+                 creds: HTTPAuthorizationCredentials = Depends(bearer)):
+    return agent.confirm(user.id, creds.credentials, body.confirmation_id, body.extra_confirmed)
+
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).resolve().parent.parent / "static" / "index.html")
 
 
 # ---- MCP server at /mcp ----

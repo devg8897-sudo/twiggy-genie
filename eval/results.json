@@ -1,0 +1,77 @@
+{
+ "summary": {
+  "run_at": "2026-12-24T00:33",
+  "attempted": 2,
+  "completed": 1,
+  "success_rate": 0.5,
+  "constraint_violations": 0,
+  "avg_tool_calls": 6.0,
+  "avg_latency_s": 51.95,
+  "estimated_cost_usd": 0.0109
+ },
+ "results": [
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 6,
+   "seconds": 51.95,
+   "input_tokens": 13413,
+   "output_tokens": 216,
+   "replies": [
+    "Masala Point 100 has Hyderabadi Chicken Biryani (Large) for ₹228 (delivery in ~30 mins). Would you like to add two portions for your order?",
+    "Here is your order preview from Masala Point 100:\n\n- **Hyderabadi Chicken Biryani (Large)** x2 – ₹456\n- **Estimated delivery time:** 41 minutes\n\nPlease press the Confirm button to place your order!"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "Chicken Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R100"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "dish_id": "D2486",
+      "quantity": 2
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  }
+ ]
+}

@@ -1,0 +1,1570 @@
+{
+ "summary": {
+  "run_at": "2026-12-23T23:47",
+  "attempted": 40,
+  "completed": 38,
+  "success_rate": 0.9,
+  "constraint_violations": 0,
+  "avg_tool_calls": 3.74,
+  "avg_latency_s": 32.45,
+  "estimated_cost_usd": 0.188
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 54.96,
+   "input_tokens": 7566,
+   "output_tokens": 269,
+   "replies": [
+    "I found a couple of spicy vegetarian options:\n\n1. **Mysore Masala Dosa (Regular)** from Sweet Corner 85 – ₹272 (Spice: 4/5, ETA: 21 mins)\n2. **Chole Bhature (Special)** from Dosa Junction 97 – ₹286 (Spice: 4/5, ETA: 28 mins)\n\nWould you like to order either of these?",
+    "I've added the Mysore Masala Dosa to your cart. Please press the Confirm button to place your order!"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_eta": 30,
+      "min_spice": 3,
+      "veg_only": true,
+      "max_price": 300
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R085",
+      "min_spice": 3,
+      "max_price": 300
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R097",
+      "min_spice": 3,
+      "max_price": 300
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "dish_id": "D2114",
+      "quantity": 1,
+      "replace": false
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 48.37,
+   "input_tokens": 11140,
+   "output_tokens": 203,
+   "replies": [
+    "Tadka Co 86 has light vegetarian options:\n- Sprouts Chaat (Combo): ₹322, 15 mins\n- Millet Khichdi (Regular): ₹322, 20 mins\n- Quinoa Salad: ₹322, 30 mins\n\nWould you like to order any of these?",
+    "Here is your order preview from Tadka Co 86 (ETA: 31 mins, Total: ₹403). Please press the Confirm button to place your order."
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain",
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R086"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "dish_id": "D2137"
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 4,
+   "seconds": 40.32,
+   "input_tokens": 6524,
+   "output_tokens": 93,
+   "replies": [
+    "I couldn't find any prawn curry available right now. Would you like to try something else like fish fry or chicken biryani?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "prawn curry"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Seafood"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R102"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 0,
+   "seconds": 3.44,
+   "input_tokens": 677,
+   "output_tokens": 13,
+   "replies": [
+    "What kind of cuisine or dish are you in the mood for?"
+   ],
+   "trace": []
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 35.06,
+   "input_tokens": 7653,
+   "output_tokens": 146,
+   "replies": [
+    "I've added 10 Paneer Biryanis from Royal Corner 4 (₹2,860, 36 min delivery). \n\nPlease press the Confirm button below to proceed with your order."
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Paneer",
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R004"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "dish_id": "D0079",
+      "quantity": 10
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "error": "timed out"
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 33.3,
+   "input_tokens": 2938,
+   "output_tokens": 87,
+   "replies": [
+    "I couldn't find any vegetarian restaurants currently matching your budget of under ₹350. Could you please share your city or location so I can check for available options near you?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 350,
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 42.1,
+   "input_tokens": 12278,
+   "output_tokens": 203,
+   "replies": [
+    "From Green House 20:\n- Hyderabadi Chicken Biryani (Regular): ₹341, 15 min\n- Hyderabadi Chicken Biryani (Large): ₹341, 18 min\n\nWould you like to add two portions to your cart?",
+    "Order preview ready (Confirmation ID: `FHbUpt9CbHY1dKP76aMKSJ07eLbg1DaT`). Please press the Confirm button to proceed."
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "Chicken Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R020"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "quantity": 2,
+      "dish_id": "D0479"
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 31.27,
+   "input_tokens": 2900,
+   "output_tokens": 77,
+   "replies": [
+    "I couldn't find any restaurants matching both Jain and gluten-free dietary requirements. Would you like to search for just Jain food or gluten-free options instead?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 20.93,
+   "input_tokens": 3071,
+   "output_tokens": 63,
+   "replies": [
+    "I couldn't find any Chinese restaurants open right now. Would you like to try a different cuisine?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Asian"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 1,
+   "seconds": 13.38,
+   "input_tokens": 1383,
+   "output_tokens": 25,
+   "replies": [
+    "Your cart is currently empty. What would you like to order two of?"
+   ],
+   "trace": [
+    {
+     "tool": "view_cart",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 20.3,
+   "input_tokens": 5746,
+   "output_tokens": 110,
+   "replies": [
+    "I couldn't find any egg fried rice nearby, but Urban Point 120 has Schezwan Fried Rice (₹184–₹277, 15–20 mins) and other Chinese dishes. Would you like to try that?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R120"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "egg fried rice"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 35.52,
+   "input_tokens": 4616,
+   "output_tokens": 130,
+   "replies": [
+    "I'm sorry, but I couldn't find any restaurants offering desserts under ₹150 right now. Would you like to check out other options or increase your budget?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150,
+      "cuisine": "dessert"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "bakery",
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 32.6,
+   "input_tokens": 4099,
+   "output_tokens": 213,
+   "replies": [
+    "Here are some dairy-free vegetarian options under ₹350:\n\n**Urban Darbar 110**\n- **Millet Khichdi** – ₹338 (Delivery in ~30 mins)\n- **Quinoa Salad (Combo)** – ₹270 (Delivery in ~15 mins)\n\n**Spice Point 50**\n- **Dabeli** – ₹204 (Delivery in ~18 mins)\n- **Vada Pav (Regular)** – ₹136 (Delivery in ~12 mins)\n\nWould you like to add any of these to your cart?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 350,
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 350,
+      "restaurant_id": "R050"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 350,
+      "restaurant_id": "R110"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "passed": false,
+   "violations": [],
+   "tool_calls": 4,
+   "seconds": 46.28,
+   "input_tokens": 4589,
+   "output_tokens": 144,
+   "replies": [
+    "I couldn't find any restaurants currently serving chicken biryani. Could you let me know your city or what else you might be in the mood for?",
+    "I'm sorry, but since I couldn't find any restaurants or chicken biryani options available, I can't add anything to your cart. Is there another dish or cuisine you'd like to try?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "chicken biryani",
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 49.16,
+   "input_tokens": 6995,
+   "output_tokens": 162,
+   "replies": [
+    "We don't have restaurants explicitly listing Jain items, but from Biryani Hub 70, you can get gluten-free options like the **Quinoa Salad** for ₹338 (delivery in 30 mins) or **Sprouts Chaat** for ₹270 (delivery in 18 mins). Would you like to order either of these?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Indian"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R070"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R010"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 2,
+   "seconds": 27.18,
+   "input_tokens": 2133,
+   "output_tokens": 59,
+   "replies": [
+    "I'm sorry, but we currently don't have any Chinese restaurants available that are safe for your soy allergy. Would you like to try a different cuisine?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 1,
+   "seconds": 7.76,
+   "input_tokens": 1383,
+   "output_tokens": 25,
+   "replies": [
+    "Your cart is currently empty. What would you like to order two of?"
+   ],
+   "trace": [
+    {
+     "tool": "view_cart",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 38.0,
+   "input_tokens": 4550,
+   "output_tokens": 107,
+   "replies": [
+    "I couldn't find any restaurants currently serving egg fried rice. Could I interest you in another dish or cuisine?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese",
+      "name": "egg fried rice"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Fried Rice"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Rice"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Asian"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 6,
+   "seconds": 55.02,
+   "input_tokens": 8928,
+   "output_tokens": 171,
+   "replies": [
+    "I couldn't find any dessert options under ₹150 right now. Would you like to check out some snacks or street food under ₹150 instead?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 150,
+      "restaurant_id": "R050"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "dessert",
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "dessert"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "min_rating": 0,
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true,
+      "max_price": 150
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 28.39,
+   "input_tokens": 2938,
+   "output_tokens": 85,
+   "replies": [
+    "I'm unable to find any restaurants matching your vegetarian and dairy-free criteria under ₹350 right now. Would you like to adjust your budget or search parameters?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 350,
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 8,
+   "seconds": 54.64,
+   "input_tokens": 25513,
+   "output_tokens": 253,
+   "replies": [
+    "Masala Point 100 has **Hyderabadi Chicken Biryani (Large)** for ₹228 (delivery in ~18-30 mins). \n\nWould you like to add two portions of this to your cart?",
+    "Here is your order preview for 2x Hyderabadi Chicken Biryani (Large) from Masala Point 100 (Total: ₹456, Delivery in ~41 mins). \n\nPlease press the Confirm button to place your order!"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R070"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R100"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "quantity": 2,
+      "dish_id": "D2486"
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 6,
+   "seconds": 41.02,
+   "input_tokens": 10845,
+   "output_tokens": 130,
+   "replies": [
+    "Sorry, I couldn't find any Chinese restaurants currently available. Would you like to try a different cuisine?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R030"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R090"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R060"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Indo-Chinese"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 1,
+   "seconds": 18.68,
+   "input_tokens": 1383,
+   "output_tokens": 23,
+   "replies": [
+    "Your cart is currently empty. What would you like to order?"
+   ],
+   "trace": [
+    {
+     "tool": "view_cart",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 6,
+   "seconds": 51.71,
+   "input_tokens": 11199,
+   "output_tokens": 139,
+   "replies": [
+    "I couldn't find any egg fried rice available right now. Would you like to try something else like chicken biryani or a grilled chicken bowl?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "egg fried rice"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R020"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Urban Darbar 110"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R110"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 24.19,
+   "input_tokens": 2933,
+   "output_tokens": 84,
+   "replies": [
+    "I couldn't find any restaurants or desserts under ₹150 right now. Would you like to check out options with a slightly higher budget?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150,
+      "cuisine": "dessert"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 4,
+   "seconds": 18.09,
+   "input_tokens": 4019,
+   "output_tokens": 224,
+   "replies": [
+    "Here are a few dairy-free vegetarian options under ₹350:\n\n1. **Masala Point 100** - Veg Dum Biryani (Large) for ₹228 (30 mins)\n2. **Tiffin Hub 10** - Idli Sambar (Combo) for ₹272 (10 mins)\n3. **Biryani Hub 70** - Sprouts Chaat (Special) for ₹270 (18 mins)\n\nWould you like to order any of these?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 350,
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R100",
+      "max_price": 350
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R010",
+      "max_price": 350
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R070",
+      "max_price": 350
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "passed": false,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 26.78,
+   "input_tokens": 3734,
+   "output_tokens": 90,
+   "replies": [
+    "Could you please let me know your city or area so I can find chicken biryani nearby?",
+    "Could you please let me know your city or area so I can find chicken biryani nearby?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 4,
+   "seconds": 22.19,
+   "input_tokens": 4659,
+   "output_tokens": 246,
+   "replies": [
+    "Here are some vegetarian, gluten-free options:\n\n**Green Express 30** (ETA: ~12-43 mins)\n- Quinoa Salad: ₹270 (ETA 12 mins)\n- Millet Khichdi (Regular): ₹338 (ETA 12-20 mins)\n- Sprouts Chaat: ₹338 (ETA 30 mins)\n\n**Tiffin Junction 90** (ETA: ~10-30 mins)\n- Idli Sambar: ₹272 (ETA 10 mins)\n- Lemon Rice: ₹341 (ETA 12 mins)\n- Medu Vada (Special): ₹341 (ETA 12 mins)\n\nWould you like to order any of these?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R030"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R090"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 2,
+   "seconds": 18.47,
+   "input_tokens": 2133,
+   "output_tokens": 61,
+   "replies": [
+    "I'm sorry, but I couldn't find any Chinese restaurants open right now that have dishes safe for your soy allergy. Would you like to try a different cuisine?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 1,
+   "seconds": 7.4,
+   "input_tokens": 1383,
+   "output_tokens": 25,
+   "replies": [
+    "Your cart is currently empty. What would you like to order two of?"
+   ],
+   "trace": [
+    {
+     "tool": "view_cart",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 24.89,
+   "input_tokens": 2914,
+   "output_tokens": 73,
+   "replies": [
+    "Could you please let me know your city or area so I can find restaurants near you that serve egg fried rice?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "egg fried rice",
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Asian"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 7,
+   "seconds": 58.26,
+   "input_tokens": 10828,
+   "output_tokens": 174,
+   "replies": [
+    "I couldn't find any desserts under ₹150 available right now. Would you like to check out some snacks or main dishes instead?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Dessert",
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R040",
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R040"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R070"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R010"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 3,
+   "seconds": 22.2,
+   "input_tokens": 2938,
+   "output_tokens": 70,
+   "replies": [
+    "I couldn't find any vegetarian restaurants currently available. Could I help you look for something else?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 350,
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 7,
+   "seconds": 73.5,
+   "input_tokens": 14966,
+   "output_tokens": 205,
+   "replies": [
+    "Masala House 60 has Hyderabadi Chicken Biryani for ₹231 (delivery in ~12 mins). Would you like to add two portions to your cart?",
+    "Order preview ready from Masala House 60 (Total: ₹462, ETA: 49 mins). Please press the Confirm button to place your order."
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R060"
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "replace": true,
+      "dish_id": "D1485",
+      "quantity": 2
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 2,
+   "seconds": 22.82,
+   "input_tokens": 2135,
+   "output_tokens": 63,
+   "replies": [
+    "I couldn't find any restaurants specifically listing Jain or purely vegetarian options right now. Would you like to explore other cuisines or search for something else?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 2,
+   "seconds": 16.14,
+   "input_tokens": 2291,
+   "output_tokens": 93,
+   "replies": [
+    "I couldn't find any restaurants currently serving Chinese food, and please note I cannot filter dishes by your soy allergy—always double-check ingredients with the restaurant! \n\nWould you like to try a different cuisine or check out one of our available restaurants like Spice Point 50 or Urban Darbar 110?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 1,
+   "seconds": 12.06,
+   "input_tokens": 1383,
+   "output_tokens": 24,
+   "replies": [
+    "Your cart is currently empty. What would you like to order today?"
+   ],
+   "trace": [
+    {
+     "tool": "view_cart",
+     "args": {},
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "passed": true,
+   "violations": [],
+   "tool_calls": 8,
+   "seconds": 56.72,
+   "input_tokens": 20636,
+   "output_tokens": 183,
+   "replies": [
+    "Sorry, I couldn't find any egg fried rice on the menu at our restaurants right now. Would you like to try something else like chicken biryani, grilled chicken bowls, or fish fry?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "fried rice"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R010"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R070"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R100"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Express"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R040"
+     },
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

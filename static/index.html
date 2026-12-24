@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:16px;background:#fffaf5;color:#222}
+h1{color:#e8590c}input,select,button{font:inherit;padding:8px;margin:3px;border:1px solid #ccc;border-radius:8px}
+button{background:#e8590c;color:#fff;border:0;cursor:pointer}
+#log p{white-space:pre-wrap;background:#fff;padding:10px;border-radius:12px;box-shadow:0 1px 3px #0002}
+#log p.me{background:#ffe8cc}#log p.tool{font:13px monospace;color:#666}
+</style>
+<h1>Twiggy Genie</h1>
+<div id="auth">
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)"><br>
+<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
+<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+<input id="allergens" placeholder="Allergens, comma separated"><input id="budget" type="number" value="500">
+<br><button id="login">Log in</button><button id="signup">Sign up</button>
+</div>
+<div id="app" hidden><div id="log"></div><div id="order"></div><div id="cart"></div><div id="track"></div>
+<input id="msg" placeholder="Spicy veg under 300" size="36"><button id="send">Send</button></div>
+<script>
+const $ = id => document.getElementById(id);
+let token;
+function line(text, kind = "") {   // textContent only, so data can never run as HTML
+  const p = document.createElement("p"); p.textContent = text; p.className = kind; $("log").append(p);
+}
+async function api(method, url, body) {
+  const r = await fetch(url, {method, body: body && JSON.stringify(body),
+    headers: {"Content-Type": "application/json", Authorization: "Bearer " + token}});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
+  return data;
+}
+const post = (url, body) => api("POST", url, body);
+function button(label, action) {   // disabled while its request runs
+  const b = document.createElement("button"); b.textContent = label;
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await action(); } catch (e) { line(e.message); }
+    b.disabled = false;
+  };
+  return b;
+}
+function row(box, text, ...buttons) {
+  const div = document.createElement("div"), span = document.createElement("span");
+  span.textContent = text; div.append(span, ...buttons); box.append(div);
+}
+async function loadCart() {
+  const cart = await api("GET", "/api/cart");
+  $("cart").replaceChildren(); if (!cart.items.length) return;
+  row($("cart"), `Your cart · ₹${cart.total}`);
+  cart.items.forEach(i => {
+    const set = quantity => async () => {
+      await api("PUT", "/api/cart/items/" + i.dish_id, {quantity});
+      showPreview(null); await loadCart();   // the old confirmation is no longer valid
+    };
+    row($("cart"), `${i.quantity} × ${i.name} · ₹${i.price} each `,
+        button("−", set(i.quantity - 1)), button("+", set(i.quantity + 1)), button("Remove", set(0)));
+  });
+  $("cart").append(button("Review order", async () => showPreview(await post("/api/cart/preview"))));
+}
+let timer;
+async function track(id) {
+  clearTimeout(timer);
+  const order = await api("GET", "/api/orders/" + id);
+  $("track").replaceChildren();
+  const cancel = ["PLACED", "ACCEPTED"].includes(order.status)
+    ? [button("Cancel order", async () => { await post(`/api/orders/${id}/cancel`); await track(id); })] : [];
+  row($("track"), `Order #${id}: ${order.status.replaceAll("_", " ")} `, ...cancel);
+  if (!["DELIVERED", "CANCELLED"].includes(order.status))
+    timer = setTimeout(() => track(id).catch(e => line(e.message)), 10000);
+}
+async function enter(path) {
+  const body = {email: $("email").value, password: $("password").value};
+  if (path === "signup") body.profile = {diet: $("diet").value, city: $("city").value,
+    budget: +$("budget").value, allergens: $("allergens").value.split(",").filter(a => a.trim())};
+  try { token = (await post("/api/" + path, body)).token; $("auth").hidden = true; $("app").hidden = false; await loadCart(); }
+  catch (e) { alert(e.message); }
+}
+function showPreview(p) {
+  $("order").replaceChildren(); if (!p) return;
+  const items = p.items.map(i => `${i.quantity} × ${i.name} @ ₹${i.price}`).join("\n");
+  const card = document.createElement("pre"), button = document.createElement("button");
+  card.textContent = `${p.restaurant}\n${items}\nTotal ₹${p.total} · about ${p.eta_minutes} min`;
+  button.textContent = "Confirm order";
+  button.onclick = async () => {
+    const extra = p.needs_extra_confirmation;
+    if (extra && !confirm(`₹${p.total} is over your budget or above ₹2000. Order anyway?`)) return;
+    button.disabled = true;
+    try {
+      const out = await post("/api/chat/confirm", {confirmation_id: p.confirmation_id, extra_confirmed: extra});
+      line(out.error || `Order #${out.result.id} placed`); $("order").replaceChildren();
+      await loadCart(); if (out.result) await track(out.result.id);
+    } catch (e) { line(e.message); button.disabled = false; }
+  };
+  $("order").append(card, button);
+}
+async function send() {
+  const message = $("msg").value.trim(); if (!message) return;
+  $("msg").value = ""; $("send").disabled = true; line(message, "me");
+  try {
+    const out = await post("/api/chat", {message});
+    out.trace.forEach(t => line(`${t.ok ? "✓" : "✗"} ${t.tool} ${JSON.stringify(t.args)}`, "tool"));
+    line(out.reply); await loadCart(); showPreview(out.preview);
+  } catch (e) { line(e.message); }
+  $("send").disabled = false;
+}
+$("login").onclick = () => enter("login"); $("signup").onclick = () => enter("signup");
+$("send").onclick = send; $("msg").onkeydown = e => { if (e.key === "Enter") send(); };
+</script>

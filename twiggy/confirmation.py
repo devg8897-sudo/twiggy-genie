@@ -41,7 +41,6 @@ def issue(db, user_id, restaurant_id, items, now=None):
 
     return confirmation_id
 
-
 def consume(db, confirmation_id, user_id, restaurant_id, items,
             high_value_ok=False, now=None):
     """Called by place_order, in the same transaction that creates the order."""
