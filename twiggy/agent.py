@@ -58,8 +58,7 @@ def chat(user_id, token, message, llm=None):
     text = "I could not finish that. Please try a simpler request."
     for _ in range(MAX_ROUNDS):
         response = llm.models.generate_content(
-            model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
-            contents=history, config=config)
+        model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),            contents=history, config=config)
         used = getattr(response, "usage_metadata", None)
         if used:  # thinking tokens are billed as output
             usage["input"] += used.prompt_token_count or 0

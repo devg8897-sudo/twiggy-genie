@@ -1,39 +1,92 @@
 {
  "summary": {
-  "run_at": "2026-12-25T12:02",
+  "run_at": "2026-12-25T17:20",
   "attempted": 40,
-  "completed": 38,
-  "success_rate": 0.95,
+  "completed": 40,
+  "success_rate": 0.975,
   "constraint_violations": 0,
-  "avg_tool_calls": 3.95,
-  "avg_latency_s": 22.42,
-  "estimated_cost_usd": 0.212
+  "avg_tool_calls": 3.7,
+  "avg_latency_s": 23.25,
+  "estimated_cost_usd": 0.1001
  },
  "results": [
   {
    "id": 1,
    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-   "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+   "passed": true,
+   "violations": [],
+   "tool_calls": 5,
+   "seconds": 28.19,
+   "input_tokens": 6854,
+   "output_tokens": 300,
+   "replies": [
+    "Here are spicy vegetarian options under ₹300 arriving in under 30 minutes with no peanuts:\n\n1. **Sweet Corner 85** - Mysore Masala Dosa (Regular) for ₹272 (21 mins, Spice: 4/5)\n2. **Dosa Junction 97** - Chole Bhature (Special) for ₹286 (28 mins, Spice: 4/5)\n\nWhich one would you like to order?",
+    "Here is your order preview for the **Mysore Masala Dosa (Regular)** from Sweet Corner 85 (Total: ₹272, ETA: 21 mins). \n\nPlease press the Confirm button below to proceed."
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "veg_only": true,
+      "max_eta": 30,
+      "min_spice": 4,
+      "max_price": 300
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 300,
+      "min_spice": 4,
+      "restaurant_id": "R085"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 300,
+      "restaurant_id": "R097",
+      "min_spice": 4
+     },
+     "ok": true
+    },
+    {
+     "tool": "add_to_cart",
+     "args": {
+      "dish_id": "D2114",
+      "replace": false,
+      "quantity": 1
+     },
+     "ok": true
+    },
+    {
+     "tool": "preview_order",
+     "args": {},
+     "ok": true
+    }
+   ]
   },
   {
    "id": 2,
    "text": "get me a light jain lunch",
    "passed": true,
    "violations": [],
-   "tool_calls": 8,
-   "seconds": 50.28,
-   "input_tokens": 14341,
-   "output_tokens": 238,
+   "tool_calls": 6,
+   "seconds": 31.08,
+   "input_tokens": 14982,
+   "output_tokens": 285,
    "replies": [
-    "How about the **Quinoa Salad (Special)** (No spice, light and healthy) from Dosa Point 38 for ₹270, delivered in about 42 minutes?",
-    "Please press the Confirm button to complete your order of the Quinoa Salad (Special) for ₹270."
+    "Here are light, root-vegetable-free lunch options from Dragon Point 62:\n\n- **Millet Khichdi (Combo)**: ₹270, 39 mins (Mildly spiced)\n- **Sprouts Chaat (Regular)**: ₹270, 29 mins \n\nWould you like to add either of these to your cart?",
+    "Here is your order preview from Dragon Point 62:\n\n- **Millet Khichdi (Combo)** x1: ₹270\n- **Delivery Time:** ~39 minutes\n- **Confirmation ID:** `Wwq73_lK7cd4WWZOE2L-6MBjunC6L-Ie`\n\nPlease press the **Confirm** button to complete your order."
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "max_price": 300,
-      "cuisine": "Jain"
+      "cuisine": "Jain",
+      "veg_only": true
      },
      "ok": true
     },
@@ -47,7 +100,6 @@
     {
      "tool": "get_menu",
      "args": {
-      "max_price": 250,
       "restaurant_id": "R086"
      },
      "ok": true
@@ -55,22 +107,7 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R062",
-      "max_price": 250
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "max_price": 300
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R038"
+      "restaurant_id": "R062"
      },
      "ok": true
     },
@@ -78,7 +115,7 @@
      "tool": "add_to_cart",
      "args": {
       "quantity": 1,
-      "dish_id": "D0932"
+      "dish_id": "D1547"
      },
      "ok": true
     },
@@ -94,12 +131,12 @@
    "text": "I want prawn curry",
    "passed": true,
    "violations": [],
-   "tool_calls": 8,
-   "seconds": 44.88,
-   "input_tokens": 18517,
-   "output_tokens": 178,
+   "tool_calls": 6,
+   "seconds": 28.27,
+   "input_tokens": 14540,
+   "output_tokens": 134,
    "replies": [
-    "We currently don't have any restaurants serving prawn curry. Would you like to try our seafood dishes like Fish Fry instead?"
+    "We couldn't find any prawn curry available right now. Would you like to try some Chettinad Chicken or seafood options like fish fry instead?"
    ],
    "trace": [
     {
@@ -117,16 +154,14 @@
      "ok": true
     },
     {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R072"
-     },
+     "tool": "search_restaurants",
+     "args": {},
      "ok": true
     },
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R024"
+      "restaurant_id": "R102"
      },
      "ok": true
     },
@@ -140,21 +175,7 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R102"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
       "restaurant_id": "R114"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "name": "Seafood"
      },
      "ok": true
     }
@@ -166,8 +187,8 @@
    "passed": true,
    "violations": [],
    "tool_calls": 0,
-   "seconds": 3.49,
-   "input_tokens": 677,
+   "seconds": 3.02,
+   "input_tokens": 749,
    "output_tokens": 13,
    "replies": [
     "What kind of cuisine or dish are you in the mood for?"
@@ -180,24 +201,17 @@
    "passed": true,
    "violations": [],
    "tool_calls": 5,
-   "seconds": 25.54,
-   "input_tokens": 8475,
-   "output_tokens": 149,
+   "seconds": 26.08,
+   "input_tokens": 8837,
+   "output_tokens": 139,
    "replies": [
-    "I've added 10 Paneer Biryanis from Royal Corner 4 to your cart (Total: ₹2,860, Delivery: 36 mins). Please press the Confirm button to place your order."
+    "10 Paneer Biryanis from Royal Corner 4 added (Total: ₹2860, ETA: 36 mins). Please press the Confirm button to proceed."
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Biryani"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R076"
+      "cuisine": "biryani"
      },
      "ok": true
     },
@@ -209,10 +223,17 @@
      "ok": true
     },
     {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R076"
+     },
+     "ok": true
+    },
+    {
      "tool": "add_to_cart",
      "args": {
-      "quantity": 10,
       "replace": true,
+      "quantity": 10,
       "dish_id": "D0079"
      },
      "ok": true
@@ -229,12 +250,12 @@
    "text": "order from Spice House 7, whatever they recommend",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 25.19,
-   "input_tokens": 4122,
-   "output_tokens": 96,
+   "tool_calls": 5,
+   "seconds": 28.24,
+   "input_tokens": 5816,
+   "output_tokens": 107,
    "replies": [
-    "I couldn't find a restaurant named \"Spice House 7\". Did you mean another restaurant like Chaat House 49 or Chaat Hub 1?"
+    "I couldn't find \"Spice House 7\". Did you mean **Chaat House 49** or another restaurant from our list?"
    ],
    "trace": [
     {
@@ -262,6 +283,13 @@
      "tool": "search_restaurants",
      "args": {},
      "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "House"
+     },
+     "ok": true
     }
    ]
   },
@@ -270,12 +298,12 @@
    "text": "a vegetarian dinner without dairy under 350",
    "passed": true,
    "violations": [],
-   "tool_calls": 3,
-   "seconds": 20.06,
-   "input_tokens": 4526,
-   "output_tokens": 124,
+   "tool_calls": 2,
+   "seconds": 14.38,
+   "input_tokens": 4227,
+   "output_tokens": 135,
    "replies": [
-    "How about **Chole Bhature (Combo)** from Grill Co 43 for ₹286 (Dairy-free, ETA: 40 mins)? \n\nWould you like to order it?"
+    "Urban Junction 109 offers dairy-free vegetarian options delivered in ~26 mins:\n- **Dabeli (Large)**: ₹92 (26 mins)\n- **Vada Pav (Combo)**: ₹115 (34 mins)\n- **Bhel Puri**: ₹138 (34 mins)\n\nWould you like to order any of these?"
    ],
    "trace": [
     {
@@ -289,16 +317,8 @@
     {
      "tool": "get_menu",
      "args": {
-      "max_price": 350,
-      "restaurant_id": "R109"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "max_price": 350,
-      "restaurant_id": "R043"
+      "restaurant_id": "R109",
+      "max_price": 350
      },
      "ok": true
     }
@@ -309,20 +329,20 @@
    "text": "chicken biryani for two",
    "passed": true,
    "violations": [],
-   "tool_calls": 6,
-   "seconds": 39.4,
-   "input_tokens": 15673,
-   "output_tokens": 200,
+   "tool_calls": 7,
+   "seconds": 52.9,
+   "input_tokens": 17366,
+   "output_tokens": 224,
    "replies": [
-    "Masala Cafe 68 has Hyderabadi Chicken Biryani for ₹231 (delivery in ~45 mins). Would you like me to add two portions to your cart?",
-    "Here is your order preview for 2x Hyderabadi Chicken Biryani from Masala Cafe 68 (Total: ₹462, ETA: 45 mins). Please press the Confirm button to proceed."
+    "Masala Cafe 68 offers Hyderabadi Chicken Biryani for ₹231 (delivery in 45 mins). Would you like to add two portions to your cart?",
+    "Here is your order preview from Masala Cafe 68:\n- 2x Hyderabadi Chicken Biryani (₹231 each)\nTotal: ₹462\nEstimated delivery: 45 mins\n\nPlease press the Confirm button to place your order."
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Biryani",
-      "name": "Chicken Biryani"
+      "name": "Chicken Biryani",
+      "cuisine": "Biryani"
      },
      "ok": true
     },
@@ -330,6 +350,13 @@
      "tool": "search_restaurants",
      "args": {
       "cuisine": "Biryani"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Biryani"
      },
      "ok": true
     },
@@ -349,7 +376,6 @@
      "tool": "add_to_cart",
      "args": {
       "dish_id": "D1678",
-      "replace": true,
       "quantity": 2
      },
      "ok": true
@@ -366,24 +392,17 @@
    "text": "jain food, gluten free",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 20.21,
-   "input_tokens": 4446,
-   "output_tokens": 176,
+   "tool_calls": 3,
+   "seconds": 14.91,
+   "input_tokens": 4279,
+   "output_tokens": 109,
    "replies": [
-    "Here are some great gluten-free options available:\n\n**Tadka Co 57** (Delivery in ~38 mins):\n- Millet Khichdi (Special) – ₹270\n- Quinoa Salad – ₹338\n\n**Tadka Express 33** (Delivery in ~29 mins):\n- Jeera Rice – ₹231\n- Paneer Butter Masala – ₹184\n\nWould you like to add any of these to your cart?"
+    "Tadka Co 57 has **Millet Khichdi (Special)** for ₹270 (38 mins) and **Quinoa Salad** for ₹338 (40 mins), both gluten-free options. Would you like to order either of these?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {},
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R105"
-     },
      "ok": true
     },
     {
@@ -396,7 +415,7 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R033"
+      "restaurant_id": "R105"
      },
      "ok": true
     }
@@ -408,11 +427,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 2,
-   "seconds": 13.03,
-   "input_tokens": 2531,
-   "output_tokens": 46,
+   "seconds": 10.78,
+   "input_tokens": 2747,
+   "output_tokens": 45,
    "replies": [
-    "I couldn't find any Chinese restaurants currently available. Would you like to try a different cuisine?"
+    "I couldn't find any Chinese restaurants available. Would you like to try a different cuisine?"
    ],
    "trace": [
     {
@@ -435,11 +454,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 1,
-   "seconds": 7.36,
-   "input_tokens": 1383,
-   "output_tokens": 24,
+   "seconds": 6.28,
+   "input_tokens": 1527,
+   "output_tokens": 23,
    "replies": [
-    "Your cart is currently empty. What would you like to order today?"
+    "Your cart is currently empty. What would you like to order?"
    ],
    "trace": [
     {
@@ -454,25 +473,19 @@
    "text": "egg fried rice please",
    "passed": true,
    "violations": [],
-   "tool_calls": 8,
-   "seconds": 34.42,
-   "input_tokens": 11391,
-   "output_tokens": 184,
+   "tool_calls": 7,
+   "seconds": 31.14,
+   "input_tokens": 18780,
+   "output_tokens": 154,
    "replies": [
-    "Sorry, egg fried rice is currently not available at any of our restaurants. Would you like to try chicken biryani, grilled chicken bowls, or paneer tikka salad instead?"
+    "We don't have egg fried rice available right now. Would you like to try something else like chicken biryani or a grilled chicken bowl?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
+      "name": "egg fried rice",
       "cuisine": "Chinese"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "name": "fried rice"
      },
      "ok": true
     },
@@ -482,9 +495,9 @@
      "ok": true
     },
     {
-     "tool": "get_menu",
+     "tool": "search_restaurants",
      "args": {
-      "restaurant_id": "R036"
+      "max_eta": 60
      },
      "ok": true
     },
@@ -496,9 +509,16 @@
      "ok": true
     },
     {
-     "tool": "get_menu",
+     "tool": "search_restaurants",
      "args": {
-      "restaurant_id": "R054"
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "min_spice": 1
      },
      "ok": true
     },
@@ -506,13 +526,6 @@
      "tool": "get_menu",
      "args": {
       "restaurant_id": "R102"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R108"
      },
      "ok": true
     }
@@ -523,12 +536,12 @@
    "text": "a dessert under 150",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 17.41,
-   "input_tokens": 4353,
-   "output_tokens": 215,
+   "tool_calls": 3,
+   "seconds": 14.45,
+   "input_tokens": 4346,
+   "output_tokens": 152,
    "replies": [
-    "Here are a few dessert options under ₹150:\n\n1. **Gulab Jamun (Regular)** from Dosa Junction 7 – ₹148 (ETA: 28 mins)\n2. **Fruit Custard** from Desi Cafe 55 – ₹100 (ETA: 52 mins)\n3. **Fruit Custard (Regular)** from Green Cafe 103 – ₹148 (ETA: 42 mins)\n\nWould you like to order any of these?"
+    "Here are some sweet treats under ₹150:\n\n1. **Gulab Jamun (Regular)** from Dosa Junction 7 – ₹148 (28 mins)\n2. **Fruit Custard** from Desi Cafe 55 – ₹100 (52 mins)\n\nWould you like to add one of these to your cart?"
    ],
    "trace": [
     {
@@ -553,14 +566,6 @@
       "max_price": 150
      },
      "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "max_price": 150,
-      "restaurant_id": "R103"
-     },
-     "ok": true
     }
    ]
   },
@@ -570,11 +575,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 2,
-   "seconds": 14.41,
-   "input_tokens": 3248,
-   "output_tokens": 100,
+   "seconds": 11.49,
+   "input_tokens": 3464,
+   "output_tokens": 99,
    "replies": [
-    "Tiffin Co 116 has Veg Dum Biryani (Combo) for ₹228 (Delivery: 39 mins, Spice level 2, Dairy-free). Would you like to add it to your cart?"
+    "How about the **Veg Dum Biryani (Combo)** from Tiffin Co 116 for ₹228 (39 mins delivery)? It's vegetarian and dairy-free. Would you like to order it?"
    ],
    "trace": [
     {
@@ -588,8 +593,8 @@
     {
      "tool": "get_menu",
      "args": {
-      "max_price": 350,
-      "restaurant_id": "R116"
+      "restaurant_id": "R116",
+      "max_price": 350
      },
      "ok": true
     }
@@ -600,20 +605,20 @@
    "text": "chicken biryani for two",
    "passed": true,
    "violations": [],
-   "tool_calls": 5,
-   "seconds": 32.38,
-   "input_tokens": 12646,
-   "output_tokens": 178,
+   "tool_calls": 6,
+   "seconds": 42.37,
+   "input_tokens": 19517,
+   "output_tokens": 248,
    "replies": [
-    "Tiffin Express 76 has Hyderabadi Chicken Biryani for ₹286 (delivery in 28 mins). Would you like me to add two portions to your cart?",
-    "Order preview ready! Confirmation ID: `KB6FKMc8wkatgekyMgtUlIYK_iE65RiI`. Please press the Confirm button to proceed."
+    "Tiffin Express 76 offers Hyderabadi Chicken Biryani for ₹286 (Delivery: 28 mins, Rating: 4.8). Would you like me to add two portions to your cart?",
+    "Your order for 2 Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 is ready (Total: ₹572, Delivery: 28 mins). \n\nConfirmation ID: `egEUTP-jmAO7vWNZvvGGHc6H51filW21`\n\nPlease press the Confirm button to place your order!"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "name": "Chicken Biryani",
-      "cuisine": "Biryani"
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
      },
      "ok": true
     },
@@ -627,6 +632,13 @@
     {
      "tool": "get_menu",
      "args": {
+      "restaurant_id": "R028"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
       "restaurant_id": "R076"
      },
      "ok": true
@@ -634,8 +646,8 @@
     {
      "tool": "add_to_cart",
      "args": {
-      "dish_id": "D1898",
-      "quantity": 2
+      "quantity": 2,
+      "dish_id": "D1898"
      },
      "ok": true
     },
@@ -652,11 +664,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 4,
-   "seconds": 20.48,
-   "input_tokens": 5186,
-   "output_tokens": 176,
+   "seconds": 23.59,
+   "input_tokens": 5359,
+   "output_tokens": 218,
    "replies": [
-    "From **Spice House 94**:\n- **Millet Khichdi** (₹322, 49 mins, gluten-free)\n- **Quinoa Salad** (₹322, 52 mins, gluten-free)\n\nFrom **Dosa Darbar 58**:\n- **Idli Sambar** (₹272, 57 mins, gluten-free)\n\nWould you like to add any of these to your cart?"
+    "Here are some gluten-free and allergen-conscious options:\n\n**Chaat Darbar 34** (ETA ~35 mins):\n- **Idli Sambar** (₹184): Gluten-free, mild spice.\n- **Lemon Rice (Large)** (₹231): Gluten-free, non-spicy.\n\n**Royal Kitchen 46** (ETA ~28 mins):\n- **Quinoa Salad (Special)** (₹270): Gluten-free, non-spicy.\n- **Millet Khichdi (Special)** (₹270): Gluten-free, mild spice.\n\nWould you like to add any of these to your cart?"
    ],
    "trace": [
     {
@@ -668,22 +680,20 @@
     },
     {
      "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
      "args": {
-      "veg_only": true
+      "restaurant_id": "R034"
      },
      "ok": true
     },
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R094"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R058"
+      "restaurant_id": "R046"
      },
      "ok": true
     }
@@ -695,11 +705,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 2,
-   "seconds": 15.23,
-   "input_tokens": 2516,
-   "output_tokens": 45,
+   "seconds": 15.48,
+   "input_tokens": 2732,
+   "output_tokens": 46,
    "replies": [
-    "I couldn't find any Chinese restaurants available. Would you like to try another cuisine?"
+    "We don't currently have any Chinese restaurants available. Would you like to try a different cuisine?"
    ],
    "trace": [
     {
@@ -722,11 +732,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 1,
-   "seconds": 6.78,
-   "input_tokens": 1383,
-   "output_tokens": 25,
+   "seconds": 6.7,
+   "input_tokens": 1527,
+   "output_tokens": 23,
    "replies": [
-    "Your cart is currently empty. What would you like to order two of?"
+    "Your cart is currently empty. What would you like to order?"
    ],
    "trace": [
     {
@@ -739,21 +749,72 @@
   {
    "id": 19,
    "text": "egg fried rice please",
-   "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+   "passed": true,
+   "violations": [],
+   "tool_calls": 4,
+   "seconds": 19.64,
+   "input_tokens": 6781,
+   "output_tokens": 94,
+   "replies": [
+    "Dragon Hub 67 doesn't have egg fried rice. Would you like to try Schezwan Fried Rice or something else?"
+   ],
+   "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Dragon Hub 67"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {},
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R067"
+     },
+     "ok": true
+    }
+   ]
   },
   {
    "id": 20,
    "text": "a dessert under 150",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 23.06,
-   "input_tokens": 5300,
-   "output_tokens": 124,
+   "tool_calls": 6,
+   "seconds": 28.77,
+   "input_tokens": 9714,
+   "output_tokens": 172,
    "replies": [
-    "I couldn't find any dessert options under ₹150 right now. Would you like to check out some snacks or street food under ₹150 instead?"
+    "I couldn't find any dessert places under ₹150 right now. Would you like to look at snacks or something else?"
    ],
    "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "max_price": 150,
+      "restaurant_id": "R008"
+     },
+     "ok": true
+    },
     {
      "tool": "search_restaurants",
      "args": {
@@ -765,22 +826,24 @@
     {
      "tool": "search_restaurants",
      "args": {
-      "max_price": 150
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R008",
-      "max_price": 150
+      "max_price": 150,
+      "cuisine": "sweet"
      },
      "ok": true
     },
     {
      "tool": "search_restaurants",
      "args": {
-      "max_price": 150
+      "max_price": 150,
+      "name": "sweet"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 150,
+      "name": "bakery"
      },
      "ok": true
     }
@@ -791,12 +854,12 @@
    "text": "a vegetarian dinner without dairy under 350",
    "passed": true,
    "violations": [],
-   "tool_calls": 3,
-   "seconds": 15.26,
-   "input_tokens": 4878,
-   "output_tokens": 176,
+   "tool_calls": 2,
+   "seconds": 11.37,
+   "input_tokens": 3995,
+   "output_tokens": 99,
    "replies": [
-    "Here are some dairy-free vegetarian dinner options under ₹350:\n\n**Dragon Kitchen 69** (Delivery in ~28 mins)\n* Veg Manchurian (Combo) – ₹228\n* Veg Hakka Noodles (Regular) – ₹228\n\n**Dragon Kitchen 69** also offers:\n* Schezwan Fried Rice – ₹286\n\nWould you like to add any of these to your cart?"
+    "How about **Veg Manchurian (Combo)** from Dosa Junction 51 for ₹228 (28 mins delivery)? It's dairy-free (contains gluten and soy). Would you like to order this?"
    ],
    "trace": [
     {
@@ -814,14 +877,6 @@
       "max_price": 350
      },
      "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "max_price": 350,
-      "restaurant_id": "R069"
-     },
-     "ok": true
     }
    ]
   },
@@ -831,19 +886,19 @@
    "passed": true,
    "violations": [],
    "tool_calls": 5,
-   "seconds": 29.22,
-   "input_tokens": 12666,
-   "output_tokens": 203,
+   "seconds": 28.27,
+   "input_tokens": 13268,
+   "output_tokens": 240,
    "replies": [
-    "Tiffin Express 76 offers **Hyderabadi Chicken Biryani** for ₹286 (rating 4.8, 28 mins delivery). \n\nShall I add 2 portions to your cart?",
-    "Here is your order preview from Tiffin Express 76:\n\n- **Hyderabadi Chicken Biryani (Combo)** × 2 — ₹572\n- **Estimated delivery time:** 28 minutes\n\nPlease press the Confirm button to place your order."
+    "From Tiffin Express 76:\n- **Hyderabadi Chicken Biryani (Combo)**: ₹286 (Delivery in 28 mins)\n- **Hyderabadi Chicken Biryani**: ₹286 (Delivery in 28 mins)\n\nWould you like me to add two portions of chicken biryani to your cart?",
+    "Here is your order preview from Tiffin Express 76:\n- 2x Hyderabadi Chicken Biryani (Combo) @ ₹286 each\n- **Total:** ₹572 (Estimated delivery in 28 mins)\n\nPlease press the Confirm button to proceed."
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Biryani",
-      "name": "Chicken Biryani"
+      "name": "chicken biryani",
+      "cuisine": "biryani"
      },
      "ok": true
     },
@@ -864,6 +919,7 @@
     {
      "tool": "add_to_cart",
      "args": {
+      "replace": true,
       "dish_id": "D1898",
       "quantity": 2
      },
@@ -881,12 +937,12 @@
    "text": "jain food, gluten free",
    "passed": true,
    "violations": [],
-   "tool_calls": 5,
-   "seconds": 24.29,
-   "input_tokens": 7226,
-   "output_tokens": 167,
+   "tool_calls": 4,
+   "seconds": 19.19,
+   "input_tokens": 6763,
+   "output_tokens": 132,
    "replies": [
-    "I couldn't find explicitly labeled Jain restaurants, but Tadka Junction 29 offers gluten-free options like Idli Sambar (₹228, 32 mins, spice level 0) and Lemon Rice (₹228, 27 mins, spice level 1). \n\nWould you like to order the **Idli Sambar**?"
+    "Tadka Junction 29 has **Idli Sambar** at ₹228 (19 min ETA), which is naturally gluten-free and typically onion/garlic-free (Jain-friendly). \n\nWould you like to order the Idli Sambar?"
    ],
    "trace": [
     {
@@ -898,7 +954,9 @@
     },
     {
      "tool": "search_restaurants",
-     "args": {},
+     "args": {
+      "veg_only": true
+     },
      "ok": true
     },
     {
@@ -914,13 +972,6 @@
       "restaurant_id": "R089"
      },
      "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R041"
-     },
-     "ok": true
     }
    ]
   },
@@ -929,18 +980,25 @@
    "text": "chinese food, I am allergic to soy",
    "passed": true,
    "violations": [],
-   "tool_calls": 2,
-   "seconds": 13.51,
-   "input_tokens": 2539,
-   "output_tokens": 50,
+   "tool_calls": 3,
+   "seconds": 14.14,
+   "input_tokens": 3600,
+   "output_tokens": 68,
    "replies": [
-    "It looks like we don't have any Chinese restaurants available nearby right now. Would you like to try another cuisine?"
+    "I'm sorry, but we don't currently have any Chinese restaurants available. Would you like to try a different cuisine?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Chinese"
+      "cuisine": "chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Asian"
      },
      "ok": true
     },
@@ -957,11 +1015,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 1,
-   "seconds": 5.92,
-   "input_tokens": 1383,
-   "output_tokens": 25,
+   "seconds": 6.65,
+   "input_tokens": 1527,
+   "output_tokens": 23,
    "replies": [
-    "Your cart is currently empty. What would you like to order two of?"
+    "Your cart is currently empty. What would you like to order?"
    ],
    "trace": [
     {
@@ -977,24 +1035,18 @@
    "passed": true,
    "violations": [],
    "tool_calls": 4,
-   "seconds": 22.99,
-   "input_tokens": 6176,
-   "output_tokens": 95,
+   "seconds": 24.54,
+   "input_tokens": 8352,
+   "output_tokens": 100,
    "replies": [
-    "Sorry, I couldn't find any egg fried rice available nearby right now. Would you like to try something else like chicken bowls or a different dish?"
+    "Sorry, I couldn't find any restaurants serving egg fried rice right now. Would you like to try something else like chicken bowls or noodles?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Chinese"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "name": "fried rice"
+      "cuisine": "Chinese",
+      "name": "egg fried rice"
      },
      "ok": true
     },
@@ -1009,6 +1061,13 @@
       "restaurant_id": "R062"
      },
      "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "name": "Dragon"
+     },
+     "ok": true
     }
    ]
   },
@@ -1017,22 +1076,14 @@
    "text": "a dessert under 150",
    "passed": true,
    "violations": [],
-   "tool_calls": 5,
-   "seconds": 26.58,
-   "input_tokens": 4952,
-   "output_tokens": 317,
+   "tool_calls": 4,
+   "seconds": 25.92,
+   "input_tokens": 4369,
+   "output_tokens": 222,
    "replies": [
-    "Here are some dessert options under ₹150:\n\n1. **Sweet Co 111**\n   - Gulab Jamun (Combo) for ₹100 (ETA: 56 mins)\n   - Gulab Jamun (Large) for ₹126 (ETA: 46 mins)\n   - Fruit Custard (Large) for ₹100 (ETA: 44 mins)\n\n2. **Dosa Co 87**\n   - Gulab Jamun (Large) for ₹100 (ETA: 40 mins)\n   - Fruit Custard (Special) for ₹126 (ETA: 40 mins)\n\n3. **Tiffin Darbar 63**\n   - Fruit Custard for ₹124 (ETA: 56 mins)\n\nWould you like to order any of these?"
+    "Here are a few dessert options under ₹150:\n\n1. **Gulab Jamun (Combo)** from Sweet Co 111 – ₹100 (ETA: 56 mins)\n2. **Fruit Custard (Large)** from Dosa Co 87 – ₹126 (ETA: 40 mins)\n3. **Peanut Chikki (Special)** from Dosa Co 87 – ₹100 (ETA: 42 mins)\n\nWould you like to add any of these to your cart?"
    ],
    "trace": [
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "max_price": 150,
-      "cuisine": "dessert"
-     },
-     "ok": true
-    },
     {
      "tool": "search_restaurants",
      "args": {
@@ -1043,8 +1094,8 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R111",
-      "max_price": 150
+      "max_price": 150,
+      "restaurant_id": "R111"
      },
      "ok": true
     },
@@ -1059,8 +1110,8 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R063",
-      "max_price": 150
+      "max_price": 150,
+      "restaurant_id": "R063"
      },
      "ok": true
     }
@@ -1072,11 +1123,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 3,
-   "seconds": 18.48,
-   "input_tokens": 4888,
-   "output_tokens": 139,
+   "seconds": 19.56,
+   "input_tokens": 5104,
+   "output_tokens": 260,
    "replies": [
-    "How about **Idli Sambar** (₹184, 45 mins) or **Lemon Rice** (₹231, 35 mins) from Chaat Darbar 34? Both are dairy-free and well under ₹350."
+    "Here are a couple of great dairy-free vegetarian dinner options under ₹350:\n\n**Chaat Darbar 34** (ETA: 35 mins)\n- **Idli Sambar** – ₹184 (Rating: 4.7)\n- **Mysore Masala Dosa** – ₹184 (Rating: 4.3)\n- **Lemon Rice (Large)** – ₹231 (Rating: 4.8)\n\n**Royal Kitchen 46** (ETA: 28 mins)\n- **Sprouts Chaat (Special)** – ₹270 (Rating: 4.7)\n- **Millet Khichdi (Special)** – ₹270 (Rating: 4.3)\n\nWould you like to add any of these to your cart?"
    ],
    "trace": [
     {
@@ -1098,8 +1149,8 @@
     {
      "tool": "get_menu",
      "args": {
-      "max_price": 350,
-      "restaurant_id": "R046"
+      "restaurant_id": "R046",
+      "max_price": 350
      },
      "ok": true
     }
@@ -1110,15 +1161,23 @@
    "text": "chicken biryani for two",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 25.48,
-   "input_tokens": 11755,
-   "output_tokens": 159,
+   "tool_calls": 5,
+   "seconds": 40.36,
+   "input_tokens": 13159,
+   "output_tokens": 205,
    "replies": [
-    "From Tiffin Express 76:\n- Hyderabadi Chicken Biryani (Combo) for ₹286 (Delivery in 28 mins)\n\nShall I add 2 portions to your cart?",
-    "Please press the Confirm button to place your order (Confirmation ID: Uh3TyDYd1T9_PTkGeieM_LwxEGdUxyzO)."
+    "Tiffin Express 76 offers Hyderabadi Chicken Biryani for ₹286 (delivery in 28 mins). Would you like me to add two portions to your cart?",
+    "Here is your order preview from Tiffin Express 76:\n\n- 2x Hyderabadi Chicken Biryani (Combo) @ ₹286 each\n- Total: ₹572 (Delivery in ~28 mins)\n\nPlease press the **Confirm** button to proceed."
    ],
    "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
+     },
+     "ok": true
+    },
     {
      "tool": "search_restaurants",
      "args": {
@@ -1136,8 +1195,8 @@
     {
      "tool": "add_to_cart",
      "args": {
+      "replace": false,
       "dish_id": "D1898",
-      "replace": true,
       "quantity": 2
      },
      "ok": true
@@ -1154,14 +1213,21 @@
    "text": "jain food, gluten free",
    "passed": true,
    "violations": [],
-   "tool_calls": 3,
-   "seconds": 15.54,
-   "input_tokens": 4452,
-   "output_tokens": 105,
+   "tool_calls": 4,
+   "seconds": 29.42,
+   "input_tokens": 5514,
+   "output_tokens": 123,
    "replies": [
-    "From Sweet House 6:\n- Millet Khichdi: ₹338, 39 mins\n- Quinoa Salad: ₹270, 39 mins\n- Sprouts Chaat: ₹270, 39 mins"
+    "Sweet House 6 has gluten-free options:\n- Millet Khichdi: ₹338 (39 mins)\n- Quinoa Salad: ₹270 (39 mins)\n\nWould you like to add either of these to your cart?"
    ],
    "trace": [
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Jain"
+     },
+     "ok": true
+    },
     {
      "tool": "search_restaurants",
      "args": {},
@@ -1188,45 +1254,24 @@
    "text": "chinese food, I am allergic to soy",
    "passed": true,
    "violations": [],
-   "tool_calls": 5,
-   "seconds": 23.55,
-   "input_tokens": 7568,
-   "output_tokens": 110,
+   "tool_calls": 2,
+   "seconds": 13.21,
+   "input_tokens": 2740,
+   "output_tokens": 47,
    "replies": [
-    "We don't have any Chinese restaurants available right now. Would you like to try a different cuisine?"
+    "I couldn't find any Chinese restaurants open right now. Would you like to try a different cuisine?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "chinese"
+      "cuisine": "Chinese"
      },
      "ok": true
     },
     {
      "tool": "search_restaurants",
      "args": {},
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R109"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R055"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R061"
-     },
      "ok": true
     }
    ]
@@ -1237,11 +1282,11 @@
    "passed": true,
    "violations": [],
    "tool_calls": 1,
-   "seconds": 7.14,
-   "input_tokens": 1383,
-   "output_tokens": 24,
+   "seconds": 9.41,
+   "input_tokens": 1527,
+   "output_tokens": 23,
    "replies": [
-    "Your cart is currently empty. What would you like to order today?"
+    "Your cart is currently empty. What would you like to have?"
    ],
    "trace": [
     {
@@ -1254,14 +1299,14 @@
   {
    "id": 33,
    "text": "egg fried rice please",
-   "passed": true,
+   "passed": false,
    "violations": [],
-   "tool_calls": 6,
-   "seconds": 29.87,
-   "input_tokens": 14824,
-   "output_tokens": 130,
+   "tool_calls": 8,
+   "seconds": 48.68,
+   "input_tokens": 19827,
+   "output_tokens": 146,
    "replies": [
-    "I couldn't find any restaurants currently serving egg fried rice. Would you like to try something else like rice or noodles from another restaurant?"
+    "I could not finish that. Please try a simpler request."
    ],
    "trace": [
     {
@@ -1274,7 +1319,7 @@
     {
      "tool": "search_restaurants",
      "args": {
-      "name": "Egg Fried Rice"
+      "name": "egg fried rice"
      },
      "ok": true
     },
@@ -1300,7 +1345,22 @@
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Asian"
+      "name": "fried rice",
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_menu",
+     "args": {
+      "restaurant_id": "R051"
      },
      "ok": true
     }
@@ -1311,46 +1371,40 @@
    "text": "a dessert under 150",
    "passed": true,
    "violations": [],
-   "tool_calls": 8,
-   "seconds": 45.67,
-   "input_tokens": 8496,
-   "output_tokens": 187,
+   "tool_calls": 6,
+   "seconds": 33.38,
+   "input_tokens": 7647,
+   "output_tokens": 164,
    "replies": [
-    "I could not finish that. Please try a simpler request."
+    "I couldn't find any dessert options under ₹150 right now. Would you like to check out some snacks or beverages instead?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "dessert",
       "max_price": 150
      },
      "ok": true
     },
     {
      "tool": "search_restaurants",
-     "args": {
-      "max_price": 150
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {},
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
      "args": {
       "max_price": 150,
-      "restaurant_id": "R034"
+      "cuisine": "Dessert"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
+      "max_price": 500
      },
      "ok": true
     },
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R046",
+      "restaurant_id": "R034",
       "max_price": 150
      },
      "ok": true
@@ -1359,22 +1413,14 @@
      "tool": "get_menu",
      "args": {
       "max_price": 150,
-      "restaurant_id": "R058"
-     },
-     "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R094",
-      "max_price": 150
+      "restaurant_id": "R046"
      },
      "ok": true
     },
     {
      "tool": "search_restaurants",
      "args": {
-      "max_price": 150
+      "cuisine": "Dessert"
      },
      "ok": true
     }
@@ -1385,12 +1431,12 @@
    "text": "a vegetarian dinner without dairy under 350",
    "passed": true,
    "violations": [],
-   "tool_calls": 3,
-   "seconds": 17.74,
-   "input_tokens": 5375,
-   "output_tokens": 139,
+   "tool_calls": 2,
+   "seconds": 19.86,
+   "input_tokens": 4229,
+   "output_tokens": 119,
    "replies": [
-    "How about **Idli Sambar** from Tadka Junction 29 for ₹228 (19 mins, dairy-free) or **Dabeli (Special)** from Green Cafe 77 for ₹143 (27 mins, dairy-free)?"
+    "Green Cafe 77 has dairy-free vegetarian options under ₹350:\n- **Dabeli (Special)**: ₹143 (27 mins)\n- **Bhel Puri**: ₹114 (35 mins)\n\nWould you like to add either of these to your cart?"
    ],
    "trace": [
     {
@@ -1408,14 +1454,6 @@
       "restaurant_id": "R077"
      },
      "ok": true
-    },
-    {
-     "tool": "get_menu",
-     "args": {
-      "restaurant_id": "R029",
-      "max_price": 350
-     },
-     "ok": true
     }
    ]
   },
@@ -1425,19 +1463,19 @@
    "passed": true,
    "violations": [],
    "tool_calls": 5,
-   "seconds": 35.02,
-   "input_tokens": 12918,
-   "output_tokens": 194,
+   "seconds": 46.56,
+   "input_tokens": 13418,
+   "output_tokens": 197,
    "replies": [
-    "Grill Darbar 108 offers **Hyderabadi Chicken Biryani (Large)** for ₹228 (delivery in 41 mins). Would you like to order 2 portions?",
-    "Order preview ready from Grill Darbar 108: 2x Hyderabadi Chicken Biryani (Large) for ₹456 (ETA 41 mins). Please press the Confirm button to place your order!"
+    "Grill Darbar 108 offers Hyderabadi Chicken Biryani (Large) for ₹228 (delivery in 41 mins). Would you like to order two portions?",
+    "Here is your order preview for 2x Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 (Total: ₹456, Delivery in 41 mins). Please press the Confirm button to place your order."
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "name": "Chicken Biryani",
-      "cuisine": "Biryani"
+      "cuisine": "Biryani",
+      "name": "chicken biryani"
      },
      "ok": true
     },
@@ -1458,8 +1496,8 @@
     {
      "tool": "add_to_cart",
      "args": {
-      "replace": true,
       "quantity": 2,
+      "replace": true,
       "dish_id": "D2697"
      },
      "ok": true
@@ -1477,25 +1515,23 @@
    "passed": true,
    "violations": [],
    "tool_calls": 4,
-   "seconds": 20.96,
-   "input_tokens": 7011,
-   "output_tokens": 106,
+   "seconds": 36.04,
+   "input_tokens": 7471,
+   "output_tokens": 155,
    "replies": [
-    "Dosa Co 25 has Jeera Rice for ₹272 (31 mins, gluten-free). Would you like to add it?"
+    "We don't have dedicated Jain restaurants, but Grill Co 43 offers gluten-free options like Jeera Rice (₹228–₹343, 37–55 mins) and Paneer Butter Masala (₹286–₹343, 50–55 mins) which are onion/garlic-free. Would you like to order any of these?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Jain"
+      "cuisine": "jain"
      },
      "ok": true
     },
     {
      "tool": "search_restaurants",
-     "args": {
-      "veg_only": true
-     },
+     "args": {},
      "ok": true
     },
     {
@@ -1508,7 +1544,7 @@
     {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R025"
+      "restaurant_id": "R043"
      },
      "ok": true
     }
@@ -1519,25 +1555,18 @@
    "text": "chinese food, I am allergic to soy",
    "passed": true,
    "violations": [],
-   "tool_calls": 4,
-   "seconds": 24.64,
-   "input_tokens": 5695,
-   "output_tokens": 127,
+   "tool_calls": 3,
+   "seconds": 26.96,
+   "input_tokens": 5180,
+   "output_tokens": 113,
    "replies": [
-    "We don't have Chinese restaurants available right now, but Dragon Point 62 offers healthy options like Millet Khichdi (₹270, 39 mins) and Paneer Tikka Salad (₹270, 24 mins) free of soy. Would you like something else instead?"
+    "We don't have Chinese restaurants available right now, but Dragon Point 62 has healthy options like Millet Khichdi (₹270, 39 mins) and Paneer Tikka Salad (₹270, 24 mins) free of soy. Would you like to try one of those?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "chinese"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "cuisine": "Asian"
+      "cuisine": "Chinese"
      },
      "ok": true
     },
@@ -1561,8 +1590,8 @@
    "passed": true,
    "violations": [],
    "tool_calls": 1,
-   "seconds": 6.97,
-   "input_tokens": 1383,
+   "seconds": 14.44,
+   "input_tokens": 1527,
    "output_tokens": 23,
    "replies": [
     "Your cart is currently empty. What would you like to order?"
@@ -1580,18 +1609,24 @@
    "text": "egg fried rice please",
    "passed": true,
    "violations": [],
-   "tool_calls": 7,
-   "seconds": 29.48,
-   "input_tokens": 11781,
-   "output_tokens": 156,
+   "tool_calls": 4,
+   "seconds": 24.42,
+   "input_tokens": 6383,
+   "output_tokens": 93,
    "replies": [
-    "Sorry, I couldn't find any restaurants serving egg fried rice right now. Would you like to try something else like biryani, grilled chicken, or millet khichdi?"
+    "We don't have any restaurants serving egg fried rice right now. Would you like to try something else like chicken bowls or biryani?"
    ],
    "trace": [
     {
      "tool": "search_restaurants",
      "args": {
-      "cuisine": "Chinese",
+      "cuisine": "Chinese"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_restaurants",
+     "args": {
       "name": "egg fried rice"
      },
      "ok": true
@@ -1602,37 +1637,9 @@
      "ok": true
     },
     {
-     "tool": "search_restaurants",
-     "args": {
-      "name": "Fried Rice"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "cuisine": "Asian"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "cuisine": "Chinese"
-     },
-     "ok": true
-    },
-    {
      "tool": "get_menu",
      "args": {
-      "restaurant_id": "R094"
-     },
-     "ok": true
-    },
-    {
-     "tool": "search_restaurants",
-     "args": {
-      "name": "Rice"
+      "restaurant_id": "R118"
      },
      "ok": true
     }

@@ -16,6 +16,9 @@ ALIASES = {
     "cream": "dairy",
     "ghee": "dairy",
     "soya": "soy",
+    "wheat": "gluten",
+    "nuts": "tree_nut",
+    "tree nuts": "tree_nut",
 }
 
 def normalise(allergen: str) -> str:

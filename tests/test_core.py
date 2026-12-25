@@ -7,6 +7,7 @@ from twiggy.safety import normalise,unsafe_reason
 CART = [(1, 2, 12000)]  # made-up test values, not dataset records
 
 
+
 class SafetyTests(unittest.TestCase):
     def test_diets(self):
         self.assertIsNotNone(unsafe_reason("veg", [], "egg", False, []))
@@ -14,21 +15,38 @@ class SafetyTests(unittest.TestCase):
         self.assertIsNotNone(unsafe_reason("jain", [], "veg", None, []))
 
     def test_allergens(self):
-        self.assertIsNotNone(unsafe_reason("veg", ["peanuts"], "veg", False, ["Groundnut"]))
-        self.assertIsNotNone(unsafe_reason("veg", ["peanuts"], "veg", False, None))
-        self.assertIsNone(unsafe_reason("veg", ["peanuts"], "veg", False, []))
+        self.assertIsNotNone(
+            unsafe_reason("veg", ["peanuts"], "veg", False, ["Groundnut"])
+        )
+        self.assertIsNotNone(
+            unsafe_reason("veg", ["peanuts"], "veg", False, None)
+        )
+        self.assertIsNone(
+            unsafe_reason("veg", ["peanuts"], "veg", False, [])
+        )
 
-        def test_allergen_aliases(self):
-            self.assertEqual(normalise("milk"), "dairy")
-            self.assertEqual(normalise("butter"), "dairy")
-            self.assertEqual(normalise("ghee"), "dairy")
-            self.assertEqual(normalise("soya"), "soy")
-            self.assertEqual(normalise("groundnuts"), "peanut")
-            self.assertIsNotNone(
+    def test_allergen_aliases(self):
+        self.assertEqual(normalise("milk"), "dairy")
+        self.assertEqual(normalise("butter"), "dairy")
+        self.assertEqual(normalise("ghee"), "dairy")
+        self.assertEqual(normalise("soya"), "soy")
+        self.assertEqual(normalise("groundnuts"), "peanut")
+        self.assertEqual(normalise("wheat"), "gluten")
+        self.assertEqual(normalise("nuts"), "tree_nut")
+        self.assertEqual(normalise("tree nuts"), "tree_nut")
+
+    def test_allergen_alias_safety(self):
+        self.assertIsNotNone(
             unsafe_reason("veg", ["milk"], "veg", False, ["dairy"])
         )
         self.assertIsNotNone(
             unsafe_reason("veg", ["soya"], "veg", False, ["soy"])
+        )
+        self.assertIsNotNone(
+            unsafe_reason("veg", ["wheat"], "veg", False, ["gluten"])
+        )
+        self.assertIsNotNone(
+            unsafe_reason("veg", ["nuts"], "veg", False, ["tree_nut"])
         )
         self.assertIsNone(
             unsafe_reason("veg", ["milk"], "veg", False, ["gluten"])

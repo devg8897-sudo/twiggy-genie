@@ -48,10 +48,63 @@ It provides eight tools:
 7. `track_order`
 8. `cancel_order`
 
+#### MCP tool descriptions
+
+| Tool | Purpose |
+|---|---|
+| `search_restaurants` | Find restaurants using cuisine, price, rating, delivery time and dietary filters. |
+| `get_menu` | Retrieve a restaurant's menu with optional filters. |
+| `add_to_cart` | Add a dish, change its quantity or remove it. |
+| `view_cart` | View the user's current cart. |
+| `preview_order` | Review cart items, total price and confirmation requirements. |
+| `place_order` | Place an order using a valid confirmation ID. |
+| `track_order` | Track a specific order or the user's latest order. |
+| `cancel_order` | Cancel an order if its current status permits cancellation. |
+
+All MCP tools require a valid user Bearer token. The server validates the token and identifies the associated user before executing operations.
+
+#### Connecting an MCP client
+
+The deployed MCP server is available at:
+
+```text
+https://twiggy-genie-uyp4.onrender.com/mcp
+```
+
+To connect an MCP-compatible client:
+
+1. Add a remote MCP server using the URL above.
+2. Select Bearer token authentication.
+3. Generate an evaluation token using the `/api/eval/token` endpoint.
+4. Provide the generated token as the Bearer token.
+5. Connect and allow the client to discover the eight Twiggy Genie tools.
+
+The MCP server uses Streamable HTTP transport and validates user authentication before executing tools.
+
 ### Evaluation
 - Includes a 40-intent evaluation dataset.
 - Tests dietary restrictions, allergens, ordering, clarification and prompt-injection scenarios.
 - Records tool calls, latency, token usage, estimated cost and constraint violations.
+
+## Evaluation Results
+
+The evaluation suite was run against all 40 test intents on December 25, 2026.
+
+| Metric | Result |
+|---|---:|
+| Intents attempted | 40 |
+| Intents completed | 40 |
+| Passed | 39 |
+| Failed | 1 |
+| Success rate | 97.5% |
+| Constraint violations | 0 |
+| Average tool calls | 3.7 |
+| Average latency | 23.25 seconds |
+| Estimated cost | $0.1001 |
+
+Intent 33 (`egg fried rice please`) failed because the agent returned its fallback response after exhausting its tool attempts. The evaluator correctly counted this as a failure.
+
+Results reflect one evaluation run; performance may vary across runs.
 
 ## Technology Stack
 
@@ -136,12 +189,17 @@ Use `.env.example` as a reference:
 ```env
 DATABASE_URL=your_database_connection_string
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=your_available_gemini_model
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Never commit your `.env` file or expose API keys publicly.
 
-### 5. Start the application
+### 5. Create database tables and import data
+
+```bash
+python -m twiggy.import_data
+```
+### 6. Start the application
 
 ```bash
 python -m uvicorn twiggy.api:app --reload
@@ -174,7 +232,36 @@ Open:
 | POST | `/api/chat` | Chat with Genie |
 | POST | `/api/chat/confirm` | Confirm an order |
 
-The `/api/eval/token` endpoint is provided for evaluation.
+### Getting an evaluation token
+
+Create a user profile and receive an authentication token.
+
+**PowerShell:**
+
+```powershell
+$body = @{
+    diet = "veg"
+    allergens = @("peanuts")
+    city = "Bengaluru"
+    budget = 500
+} | ConvertTo-Json
+
+$response = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/eval/token" `
+    -ContentType "application/json" `
+    -Body $body
+
+$token = $response.token
+```
+
+Use the returned token in protected API requests:
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/profile" `
+    -Headers @{ Authorization = "Bearer $token" }
+```
+
+Keep your token private. Never commit or share it publicly.
 
 ## Running Tests
 
@@ -182,7 +269,7 @@ The `/api/eval/token` endpoint is provided for evaluation.
 python -m pytest -q
 ```
 
-The current development test suite has passed 20 tests.
+The current development test suite has passed 22 tests.
 
 ## Running Evaluation
 
@@ -214,30 +301,74 @@ Results are saved in `eval/results.json`.
 
 ### Evaluation status
 
-The latest full 40-intent evaluation reported:
-- **Success rate: 95% (38 successful intents out of 40).**
-- **Detected constraint violations: 0.**
-- Both initially failed intents passed on individual retry (2/2).
-- Average tool calls: 3.95.
-- Average latency: 22.42 seconds.
-- Estimated API cost: $0.212.
+The evaluation suite contains 40 intents covering food preferences, allergen restrictions, clarification, cart operations, order confirmation and prompt-injection scenarios.
 
-The initial evaluation encountered two 502 Bad Gateway failures (intents 1 and 19). Both intents passed when rerun individually. The cause of the original failures has not been established.
+Latest evaluation results (December 25, 2026):
+- Passed: 39/40 (97.5%)
+- Failed: 1
+- Constraint violations: 0
+- Average tool calls: 3.7
+- Average latency: 23.25 seconds
+- Estimated cost: $0.1001
 
 A separate multi-turn evaluation also passed all 3 steps:
 - Add one vegetarian dish under ₹300.
 - Increase its quantity to two.
 - Remove the dish from the cart.
 
-Evaluation results may vary depending on restaurant availability and external AI service reliability. The two failed requests should not be interpreted as successful intents.
+The one failed intent involved the agent returning a fallback response. Evaluation results may vary depending on restaurant availability and external AI service reliability.
 
 ## Deployment
 
-Platform: Render
+The application is deployed on Render.
 
-Application: https://twiggy-genie-uyp4.onrender.com
+**Live application:** https://twiggy-genie-uyp4.onrender.com
 
-MCP endpoint: https://twiggy-genie-uyp4.onrender.com/mcp
+**MCP endpoint:** https://twiggy-genie-uyp4.onrender.com/mcp
+
+### Render configuration
+
+Create a Render Web Service connected to the GitHub repository.
+
+| Setting | Value |
+|---|---|
+| Runtime | Python |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `python -m uvicorn twiggy.api:app --host 0.0.0.0 --port $PORT` |
+
+Configure these environment variables in the Render dashboard:
+
+- `DATABASE_URL` — PostgreSQL connection string.
+- `GEMINI_API_KEY` — Google Gemini API key.
+- `GEMINI_MODEL` — `gemini-3.5-flash-lite`.
+
+After deployment, verify the application and MCP endpoint.
+
+## Deployment
+
+The application is deployed on Render.
+
+**Live application:** https://twiggy-genie-uyp4.onrender.com
+
+**MCP endpoint:** https://twiggy-genie-uyp4.onrender.com/mcp
+
+### Render configuration
+
+Create a Render Web Service connected to the GitHub repository.
+
+| Setting | Value |
+|---|---|
+| Runtime | Python |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `python -m uvicorn twiggy.api:app --host 0.0.0.0 --port $PORT` |
+
+Configure these environment variables in the Render dashboard:
+
+- `DATABASE_URL` — PostgreSQL connection string.
+- `GEMINI_API_KEY` — Google Gemini API key.
+- `GEMINI_MODEL` — `gemini-3.5-flash-lite`.
+
+After deployment, verify the application and MCP endpoint.
 
 ## Future Improvements
 - Persistent conversational memory.

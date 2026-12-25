@@ -9,7 +9,7 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT_PRICE, OUTPUT_PRICE = 0.75, 3.75  # USD per 1M tokens, intro rate to 31 Dec 2026
+INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50  # USD per 1M tokens: Gemini 3.5 Flash-Lite standard pricing
 FOLLOW_UP = "Yes, add the best matching option to my cart and show the order preview."
 
 
@@ -76,7 +76,13 @@ def run(client, intent, dishes):
                 passed = "result" in placed or preview["needs_extra_confirmation"]
     else:  # weak check: looked something up (or asked) and answered
         passed = bool(trace or "?" in last["reply"]) and bool(last["reply"])
-    return {"id": intent["id"], "text": intent["text"], "passed": passed and not bad,
+
+    gave_up = any(
+        "i could not finish that" in str(turn.get("reply", "")).casefold()
+        for turn in turns
+    )
+
+    return {"id": intent["id"], "text": intent["text"], "passed": passed and not bad and not gave_up,
             "violations": bad, "tool_calls": len(trace), "seconds": round(seconds, 2),
             "input_tokens": sum(t["usage"]["input"] for t in turns),
             "output_tokens": sum(t["usage"]["output"] for t in turns),

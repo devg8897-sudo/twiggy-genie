@@ -96,6 +96,18 @@ Available tools:
 
 MCP allows the AI agent to interact with the backend through structured tool calls.
 
+#### MCP authentication
+
+The MCP server authenticates requests using Bearer tokens.
+
+1. The client sends a Bearer token with the MCP request.
+2. The server extracts the token from the authorization header.
+3. The token is hashed using the application's token-hashing function.
+4. The hash is matched against the stored user token hash.
+5. The associated user is identified before the tool executes.
+
+Missing or invalid tokens are rejected. MCP operations are therefore performed in the context of an authenticated user.
+
 ### 3.6 Catalog and Commerce
 
 Locations:
@@ -145,6 +157,10 @@ Each confirmation is:
 
 The system also checks high-value orders and requires additional confirmation when applicable.
 
+For orders exceeding the configured confirmation threshold, the caller must provide `extra_confirmed=true` to proceed.
+
+This is a boolean confirmation flag supplied by the client. It is not an independent second authentication factor or proof of the user's identity. The backend enforces the flag before allowing the order to proceed.
+
 ### 3.9 Database
 
 Location: `twiggy/db.py`
@@ -153,14 +169,19 @@ SQLAlchemy manages database access.
 
 The database stores information related to:
 - Users and profiles.
-- Restaurants.
-- Dishes.
-- Carts.
-- Orders.
-- Order items.
-- Confirmation records.
+- Restaurants and their dishes.
+- Cart items linked to users and dishes.
+- Orders linked to users and restaurants.
+- Confirmation records linked to users.
 
-The application is configured to use PostgreSQL through `DATABASE_URL`.
+Important database relationships:
+- A user can have multiple cart items, orders and confirmation records.
+- A restaurant can have multiple dishes and orders.
+- Each cart item links one user to one dish.
+- A unique constraint on `(user_id, dish_id)` prevents duplicate cart rows.
+- Order items are stored as a JSON snapshot inside the order record, preserving dish names and prices at order time.
+
+The application uses PostgreSQL through `DATABASE_URL`. SQLAlchemy creates missing tables using `Base.metadata.create_all`; schema migrations are not currently implemented.
 
 ## 4. Request Flow
 
@@ -202,7 +223,17 @@ The application is configured to use PostgreSQL through `DATABASE_URL`.
 3. The commerce layer checks the order and its ownership.
 4. The current order status is returned or updated.
 
-Cancellation is restricted to eligible order statuses.
+The order lifecycle uses five simulated stages:
+
+1. `PLACED`
+2. `ACCEPTED`
+3. `PREPARING`
+4. `OUT_FOR_DELIVERY`
+5. `DELIVERED`
+
+The simulator advances the order stage approximately every 60 seconds based on elapsed time.
+
+Cancellation is permitted only when the order status is `PLACED` or `ACCEPTED`. Orders in later stages cannot be cancelled through the commerce layer.
 
 ## 5. Security and Reliability
 
@@ -239,7 +270,7 @@ The evaluation runner records:
 - Token usage.
 - Estimated API cost.
 
-The initial full evaluation reported a 90% success rate and zero detected constraint violations. Some requests experienced timeouts or temporary Gemini service errors.
+Final evaluation results are maintained in the project README and generated evaluation report. Results can vary depending on restaurant availability, Gemini service reliability and network conditions. The evaluator also rejects fallback responses that indicate the agent could not complete a request.
 
 ## 7. Deployment
 
