@@ -129,10 +129,9 @@ def place_order(ctx: Context, confirmation_id: str, extra_confirmed: bool = Fals
 
 
 @mcp.tool()
-def track_order(ctx: Context, order_id: int) -> OrderOut:
-    """Current status of an order."""
+def track_order(ctx: Context, order_id: int | None = None) -> OrderOut:
+    """Current status of an order. If order_id is omitted, track the user's latest order."""
     return run(ctx, commerce.track_order, order_id)
-
 
 @mcp.tool()
 def cancel_order(ctx: Context, order_id: int) -> OrderOut:

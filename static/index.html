@@ -15,7 +15,14 @@ button{background:#e8590c;color:#fff;border:0;cursor:pointer}
 <input id="allergens" placeholder="Allergens, comma separated"><input id="budget" type="number" value="500">
 <br><button id="login">Log in</button><button id="signup">Sign up</button>
 </div>
-<div id="app" hidden><div id="log"></div><div id="order"></div><div id="cart"></div><div id="track"></div>
+<div id="app" hidden>
+<section id="restaurants">
+  <h2>Restaurants</h2>
+  <p>Choose a restaurant to explore its menu.</p>
+  <div id="restaurantList">Loading restaurants...</div>
+  <div id="restaurantDetails"></div>
+</section>
+<div id="cart"></div><div id="order"></div><div id="track"></div><div id="log"></div>
 <input id="msg" placeholder="Spicy veg under 300" size="36"><button id="send">Send</button></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -58,6 +65,62 @@ async function loadCart() {
   });
   $("cart").append(button("Review order", async () => showPreview(await post("/api/cart/preview"))));
 }
+async function loadRestaurants() {
+  const box = $("restaurantList");
+  box.textContent = "Loading restaurants...";
+  try {
+    const restaurants = await api("GET", "/api/restaurants");
+    box.replaceChildren();
+    if (!Array.isArray(restaurants) || restaurants.length === 0) {
+      box.textContent = "No restaurants found for your city.";
+      return;
+    }
+    restaurants.forEach(r => {
+      const card = document.createElement("div");
+      card.style.cssText = "background:#fff;padding:12px;margin:10px 0;border-radius:12px;box-shadow:0 1px 3px #0002";
+      const title = document.createElement("strong");
+      title.textContent = r.name || r.id;
+      const info = document.createElement("p");
+      info.textContent = `ETA: ${r.eta_minutes ?? "—"} min · Popular dish: ${r.sample_dish || "See menu"}`;
+      card.append(title, info, button("View menu", () => loadRestaurant(r.id)));
+      box.append(card);
+    });
+  } catch (e) { box.textContent = "Could not load restaurants: " + e.message; }
+}
+async function loadRestaurant(id) {
+  const box = $("restaurantDetails");
+  box.textContent = "Loading menu...";
+  try {
+    const [restaurant, menu] = await Promise.all([
+      api("GET", "/api/restaurants/" + encodeURIComponent(id)),
+      api("GET", "/api/restaurants/" + encodeURIComponent(id) + "/menu")
+    ]);
+    box.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = restaurant.name || id;
+    const details = document.createElement("p");
+    details.textContent = `${restaurant.cuisine || "Restaurant"} · Rating ${restaurant.rating ?? "—"} · ${restaurant.is_open_now ? "Open now" : "Currently closed"} · Hours ${restaurant.open_hours || "—"}`;
+    const back = button("Back to restaurants", async () => { box.replaceChildren(); });
+    box.append(heading, details, back);
+    if (!Array.isArray(menu) || menu.length === 0) {
+      const empty = document.createElement("p"); empty.textContent = "No menu items available."; box.append(empty); return;
+    }
+    menu.forEach(d => {
+      const card = document.createElement("div");
+      card.style.cssText = "background:#fff;padding:12px;margin:10px 0;border-radius:12px;box-shadow:0 1px 3px #0002";
+      const name = document.createElement("strong"); name.textContent = d.name || d.dish_id;
+      const info = document.createElement("p");
+      const allergens = Array.isArray(d.allergens) && d.allergens.length ? d.allergens.join(", ") : "None listed";
+      info.textContent = `₹${d.price} · ${d.veg_type || "type not specified"} · Spice ${d.spice_level ?? "—"}/5 · Allergens: ${allergens}`;
+      const add = button("Add to cart", async () => {
+        await post("/api/cart/items", {dish_id: d.id || d.dish_id, quantity: 1});
+        await loadCart();
+        line(`${d.name || d.id} added to cart.`);
+      });
+      card.append(name, info, add); box.append(card);
+    });
+  } catch (e) { box.textContent = "Could not load this restaurant: " + e.message; }
+}
 let timer;
 async function track(id) {
   clearTimeout(timer);
@@ -73,7 +136,7 @@ async function enter(path) {
   const body = {email: $("email").value, password: $("password").value};
   if (path === "signup") body.profile = {diet: $("diet").value, city: $("city").value,
     budget: +$("budget").value, allergens: $("allergens").value.split(",").filter(a => a.trim())};
-  try { token = (await post("/api/" + path, body)).token; $("auth").hidden = true; $("app").hidden = false; await loadCart(); }
+  try { token = (await post("/api/" + path, body)).token; $("auth").hidden = true; $("app").hidden = false; await loadCart(); await loadRestaurants(); }
   catch (e) { alert(e.message); }
 }
 function showPreview(p) {

@@ -203,21 +203,31 @@ def place_order(user, confirmation_id, extra_confirmed=False):
         return as_dict(order)
 
 
-def find_order(session, user, order_id):
+def find_order(session, user, order_id=None):
     lock_user(session, user.id)
-    order = session.query(Order).filter_by(id=order_id, user_id=user.id).first()
+
+    query = session.query(Order).filter_by(user_id=user.id)
+
+    if order_id is not None:
+        query = query.filter_by(id=order_id)
+
+    order = query.order_by(
+        Order.created_at.desc(),
+        Order.id.desc()
+    ).first()
+
     if not order:
         raise CommerceError("Order not found")
-    if order.status != "CANCELLED":  # simulator: status follows elapsed time
+
+    if order.status != "CANCELLED":
         step = int((time.time() - order.created_at) // STAGE_SECONDS)
         order.status = STAGES[min(step, len(STAGES) - 1)]
+
     return order
 
-
-def track_order(user, order_id):
+def track_order(user, order_id=None):
     with Session.begin() as session:
         return as_dict(find_order(session, user, order_id))
-
 
 def cancel_order(user, order_id):
     with Session.begin() as session:
