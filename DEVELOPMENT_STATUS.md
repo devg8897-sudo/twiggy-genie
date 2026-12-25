@@ -19,11 +19,14 @@
 
 ## Testing
 
-- Pytest suite: 17 tests passed.
-- Initial 40-intent evaluation: 90% success rate.
-- Detected constraint violations: 0.
-- Some evaluation requests experienced temporary Gemini 503 errors and timeouts.
-- Selected evaluation cases were retested after fixes.
+- Pytest suite: **20 tests passed**.
+- Latest full 40-intent evaluation: **95% success rate (38/40)**.
+- Detected constraint violations: **0**.
+- Average tool calls: 3.95.
+- Average latency: 22.42 seconds.
+- Estimated evaluation cost: $0.212.
+- Two evaluation requests encountered temporary `502 Bad Gateway` errors.
+- Multi-turn evaluation: **3/3 steps passed** (add item, increase quantity, remove item).
 
 ## Known Limitations
 

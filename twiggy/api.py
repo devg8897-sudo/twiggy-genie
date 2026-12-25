@@ -36,6 +36,8 @@ class Profile(BaseModel):
     city: Literal["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"]
     budget: int = Field(500, gt=0)
     address: str = ""
+    lat: float | None = Field(None, ge=-90, le=90)
+    lng: float | None = Field(None, ge=-180, le=180)
 
 
 class Login(BaseModel):
@@ -134,6 +136,11 @@ def restaurants(cuisine: str | None = None, min_rating: float = 0, veg_only: boo
     return commerce.search_restaurants(
         user, cuisine=cuisine, min_rating=min_rating, veg_only=veg_only,
         max_price=max_price, max_eta=max_eta)
+
+
+@app.get("/api/restaurants/{restaurant_id}")
+def details(restaurant_id: str, user: User = Depends(current_user)):
+    return commerce.restaurant_details(user, restaurant_id)
 
 
 @app.get("/api/restaurants/{restaurant_id}/menu")

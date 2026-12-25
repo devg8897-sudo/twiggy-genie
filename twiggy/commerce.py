@@ -53,13 +53,15 @@ def search_dishes(user, restaurant_id=None, cuisine=None, min_rating=0,
         places = {r.id: as_dict(r) for r in query}
         dishes = [as_dict(d) for d in
                   session.query(Dish).filter(Dish.restaurant_id.in_(places))]
+        location = user_location(session, user) if places else None
     if not places:
         return []
     if veg_only:
         dishes = [d for d in dishes if d["veg_type"] == "veg"]
     return catalog.search_dishes(
         places, dishes, city=user.city, diet=user.diet, allergens=user.allergens,
-        max_price=max_price, max_eta=max_eta, min_spice=min_spice, limit=limit)
+        max_price=max_price, max_eta=max_eta, min_spice=min_spice, limit=limit,
+        location=location)
 
 
 def search_restaurants(user, **filters):
@@ -69,6 +71,17 @@ def search_restaurants(user, **filters):
             "id": dish["restaurant_id"], "name": dish["restaurant"],
             "eta_minutes": dish["eta_minutes"], "sample_dish": dish["name"]})
     return list(found.values())[:10]
+
+
+def restaurant_details(user, restaurant_id):
+    """No description: it is untrusted text that may hold injected instructions."""
+    with Session() as session:
+        place = session.get(Restaurant, restaurant_id)
+        if not place or place.city != user.city:
+            raise CommerceError("Restaurant not found")
+        data = as_dict(place)
+    keys = ["id", "name", "city", "cuisine", "rating", "open_hours", "price_band"]
+    return {**{k: data[k] for k in keys}, "is_open_now": catalog.is_open(data)}
 
 
 # ---- cart ----
@@ -143,15 +156,18 @@ def checked_cart(session, user):
     cart["restaurant"] = restaurant.name
     cart["eta_minutes"] = catalog.eta_minutes(
         as_dict(restaurant), {"prep_minutes": max(d.prep_minutes for d in dishes)},
-        city_location(session, user.city))
+        user_location(session, user))
     cart["over_budget"] = cart["total"] > user.budget
     cart["needs_extra_confirmation"] = cart["over_budget"] or cart["total"] > 2000
     return cart
 
 
-def city_location(session, city):
-    places = {r.id: as_dict(r) for r in session.query(Restaurant).filter_by(city=city)}
-    return catalog.city_centre(places, city)
+def user_location(session, user):
+    """The saved delivery point, or the city centre if there is none."""
+    if user.lat is not None and user.lng is not None:
+        return (user.lat, user.lng)
+    places = {r.id: as_dict(r) for r in session.query(Restaurant).filter_by(city=user.city)}
+    return catalog.city_centre(places, user.city)
 
 
 def hash_items(cart):

@@ -1,0 +1,28 @@
+[
+ {
+  "message": "Add one vegetarian dish under 300 to my cart. You choose.",
+  "expected": [
+   1
+  ],
+  "got": [
+   1
+  ],
+  "passed": true
+ },
+ {
+  "message": "make it two",
+  "expected": [
+   2
+  ],
+  "got": [
+   2
+  ],
+  "passed": true
+ },
+ {
+  "message": "remove it",
+  "expected": [],
+  "got": [],
+  "passed": true
+ }
+]

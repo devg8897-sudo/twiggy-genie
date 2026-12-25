@@ -97,13 +97,38 @@ def summarise(results):
             "estimated_cost_usd": round(cost, 4)}
 
 
+def multi_turn(client):
+    """Our own scenario (not one of the 40): add, change quantity, remove."""
+    profile = {"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 1000}
+    reply = client.post("/api/eval/token", json=profile)
+    reply.raise_for_status()
+    auth = {"Authorization": f"Bearer {reply.json()['token']}"}
+    steps = [("Add one vegetarian dish under 300 to my cart. You choose.", [1]),
+             ("make it two", [2]), ("remove it", [])]
+    log = []
+    for message, expected in steps:
+        client.post("/api/chat", headers=auth, json={"message": message}).raise_for_status()
+        cart = client.get("/api/cart", headers=auth).json()["items"]
+        quantities = [i["quantity"] for i in cart]
+        log.append({"message": message, "expected": expected, "got": quantities,
+                    "passed": quantities == expected})
+        print(message, "->", quantities, "PASS" if quantities == expected else "FAIL")
+    (ROOT / "eval" / "multi_turn.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--ids", type=int, nargs="+", help="specific intent IDs to run")
     parser.add_argument("--pause", type=float, default=5, help="seconds, for rate limits")
+    parser.add_argument("--multi", action="store_true", help="run the multi-turn check")
     args = parser.parse_args()
+    if args.multi:
+        with httpx.Client(base_url=args.url, timeout=120) as client:
+            return multi_turn(client)
+    # A partial run must not overwrite the full results.
+    output = "results_subset.json" if args.ids or args.limit < 40 else "results.json"
     dishes = {d["id"]: d for d in read("dishes.json")}
     results = []
     with httpx.Client(base_url=args.url, timeout=120) as client:
@@ -118,7 +143,7 @@ def main():
             print(intent["id"], "PASS" if result.get("passed") else "FAIL",
                   result.get("violations") or result.get("error") or "")
             report = {"summary": summarise(results), "results": results}
-            (ROOT / "eval" / "results.json").write_text(
+            (ROOT / "eval" / output).write_text(
                 json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
             time.sleep(args.pause)
     print(json.dumps(summarise(results), indent=2))

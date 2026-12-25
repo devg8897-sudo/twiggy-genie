@@ -31,6 +31,8 @@ class User(Base):
     allergens: Mapped[list] = mapped_column(JSON)
     city: Mapped[str]
     address: Mapped[str] = mapped_column(default="")
+    lat: Mapped[float | None]  # delivery point, used for the ETA
+    lng: Mapped[float | None]
     budget: Mapped[int]
 
 

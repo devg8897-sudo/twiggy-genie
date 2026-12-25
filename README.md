@@ -214,12 +214,21 @@ Results are saved in `eval/results.json`.
 
 ### Evaluation status
 
-The initial full 40-intent evaluation reported:
-- Success rate: 90%.
-- Detected constraint violations: 0.
-- Some requests experienced timeouts and temporary Gemini 503 service errors.
+The latest full 40-intent evaluation reported:
+- **Success rate: 95% (38 successful intents out of 40).**
+- **Detected constraint violations: 0.**
+- Average tool calls: 3.95.
+- Average latency: 22.42 seconds.
+- Estimated API cost: $0.212.
 
-Evaluation results can vary depending on restaurant availability and external AI service reliability. The reported success rate should not be interpreted as 40 successful intents.
+Two requests failed due to temporary `502 Bad Gateway` errors from the Gemini/API service.
+
+A separate multi-turn evaluation also passed all 3 steps:
+- Add one vegetarian dish under ₹300.
+- Increase its quantity to two.
+- Remove the dish from the cart.
+
+Evaluation results may vary depending on restaurant availability and external AI service reliability. The two failed requests should not be interpreted as successful intents.
 
 ## Deployment
 
