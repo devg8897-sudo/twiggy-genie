@@ -6,8 +6,17 @@ ALLOWED_TYPES = {
     "eggetarian": {"veg", "egg"},
     "nonveg": {"veg", "egg", "nonveg"},
 }
-ALIASES = {"peanuts": "peanut", "groundnut": "peanut", "groundnuts": "peanut"}
-
+ALIASES = {
+    "peanuts": "peanut",
+    "groundnut": "peanut",
+    "groundnuts": "peanut",
+    "milk": "dairy",
+    "butter": "dairy",
+    "cheese": "dairy",
+    "cream": "dairy",
+    "ghee": "dairy",
+    "soya": "soy",
+}
 
 def normalise(allergen: str) -> str:
     word = allergen.strip().lower()

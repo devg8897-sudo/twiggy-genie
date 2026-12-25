@@ -25,7 +25,8 @@
 - Average tool calls: 3.95.
 - Average latency: 22.42 seconds.
 - Estimated evaluation cost: $0.212.
-- Two evaluation requests encountered temporary `502 Bad Gateway` errors.
+- Two requests initially encountered `502 Bad Gateway` errors (intents 1 and 19); both passed on individual retry. The original cause remains undetermined.
+- The automatic evaluator may mark some fallback responses as passed; reported success should be interpreted alongside manual response inspection.
 - Multi-turn evaluation: **3/3 steps passed** (add item, increase quantity, remove item).
 
 ## Known Limitations

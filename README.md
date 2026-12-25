@@ -182,7 +182,7 @@ The `/api/eval/token` endpoint is provided for evaluation.
 python -m pytest -q
 ```
 
-The current development test suite has passed 17 tests.
+The current development test suite has passed 20 tests.
 
 ## Running Evaluation
 
@@ -217,11 +217,12 @@ Results are saved in `eval/results.json`.
 The latest full 40-intent evaluation reported:
 - **Success rate: 95% (38 successful intents out of 40).**
 - **Detected constraint violations: 0.**
+- Both initially failed intents passed on individual retry (2/2).
 - Average tool calls: 3.95.
 - Average latency: 22.42 seconds.
 - Estimated API cost: $0.212.
 
-Two requests failed due to temporary `502 Bad Gateway` errors from the Gemini/API service.
+The initial evaluation encountered two 502 Bad Gateway failures (intents 1 and 19). Both intents passed when rerun individually. The cause of the original failures has not been established.
 
 A separate multi-turn evaluation also passed all 3 steps:
 - Add one vegetarian dish under ₹300.

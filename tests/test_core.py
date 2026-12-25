@@ -2,7 +2,7 @@ import sqlite3
 import unittest
 
 from twiggy import confirmation as c
-from twiggy.safety import unsafe_reason
+from twiggy.safety import normalise,unsafe_reason
 
 CART = [(1, 2, 12000)]  # made-up test values, not dataset records
 
@@ -18,6 +18,21 @@ class SafetyTests(unittest.TestCase):
         self.assertIsNotNone(unsafe_reason("veg", ["peanuts"], "veg", False, None))
         self.assertIsNone(unsafe_reason("veg", ["peanuts"], "veg", False, []))
 
+        def test_allergen_aliases(self):
+            self.assertEqual(normalise("milk"), "dairy")
+            self.assertEqual(normalise("butter"), "dairy")
+            self.assertEqual(normalise("ghee"), "dairy")
+            self.assertEqual(normalise("soya"), "soy")
+            self.assertEqual(normalise("groundnuts"), "peanut")
+            self.assertIsNotNone(
+            unsafe_reason("veg", ["milk"], "veg", False, ["dairy"])
+        )
+        self.assertIsNotNone(
+            unsafe_reason("veg", ["soya"], "veg", False, ["soy"])
+        )
+        self.assertIsNone(
+            unsafe_reason("veg", ["milk"], "veg", False, ["gluten"])
+        )
 
 class ConfirmationTests(unittest.TestCase):
     def setUp(self):
