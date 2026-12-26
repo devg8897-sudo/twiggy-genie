@@ -288,3 +288,19 @@ Environment variables are configured separately from source code.
 - Restaurant availability depends on opening hours and dataset contents.
 - Gemini service availability and rate limits can affect response reliability.
 - Concurrent PostgreSQL requests have not been fully stress-tested.
+
+## 9. Design Trade-offs
+
+The following design decisions were made to balance implementation complexity, reliability and development time.
+
+| Decision | Trade-off |
+|---|---|
+| Gemini for natural-language understanding | Provides flexible conversational interaction, but introduces external API dependency, latency and usage costs. |
+| MCP for AI-to-backend interaction | Provides structured and reusable tool interfaces, but adds an additional integration layer. |
+| Backend-enforced safety rules | Improves consistency and prevents reliance on AI-generated safety decisions, but requires maintaining separate validation logic. |
+| PostgreSQL with SQLAlchemy | Provides relational data integrity and structured queries, but requires database configuration and connection management. |
+| JSON snapshots for order items | Preserve dish names and prices at purchase time, but make individual order-item updates less flexible. |
+| In-memory conversational state | Simplifies implementation, but conversation context may be lost when the application restarts. |
+| Simulated order progression and ETA | Makes order tracking demonstrable without external delivery integrations, but does not represent real-time delivery operations. |
+
+These decisions prioritize a working, testable food-ordering system while leaving room for future improvements such as persistent conversational memory, real-time delivery integration and more extensive load testing.

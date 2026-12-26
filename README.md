@@ -81,31 +81,6 @@ To connect an MCP-compatible client:
 
 The MCP server uses Streamable HTTP transport and validates user authentication before executing tools.
 
-### Evaluation
-- Includes a 40-intent evaluation dataset.
-- Tests dietary restrictions, allergens, ordering, clarification and prompt-injection scenarios.
-- Records tool calls, latency, token usage, estimated cost and constraint violations.
-
-## Evaluation Results
-
-The evaluation suite was run against all 40 test intents on December 25, 2026.
-
-| Metric | Result |
-|---|---:|
-| Intents attempted | 40 |
-| Intents completed | 40 |
-| Passed | 39 |
-| Failed | 1 |
-| Success rate | 97.5% |
-| Constraint violations | 0 |
-| Average tool calls | 3.7 |
-| Average latency | 23.25 seconds |
-| Estimated cost | $0.1001 |
-
-Intent 33 (`egg fried rice please`) failed because the agent returned its fallback response after exhausting its tool attempts. The evaluator correctly counted this as a failure.
-
-Results reflect one evaluation run; performance may vary across runs.
-
 ## Technology Stack
 
 | Component | Technology |
@@ -119,6 +94,64 @@ Results reflect one evaluation run; performance may vary across runs.
 | Frontend | HTML, CSS, JavaScript |
 | Testing | Pytest |
 | Server | Uvicorn |
+
+## AI Usage Disclosure
+
+This section explains how AI was used in the application and as a supporting tool during development.
+
+### AI Used in the Application
+
+**Model:** Google Gemini 3.5 Flash-Lite
+
+Gemini powers Twiggy Genie's food-ordering assistant by understanding user requests, preferences and dietary requirements, and selecting relevant MCP tools.
+
+### Backend Validation and Safety
+
+Critical operations are handled by backend logic, including:
+- Dietary and allergen validation.
+- Cart and order verification.
+- User authentication.
+- Order confirmation and MCP tool validation.
+
+### AI-Assisted Development
+
+ChatGPT was used as a supporting assistant for development guidance, debugging, code suggestions, testing and documentation. The project was developed, integrated, tested and deployed by me, with AI assistance used where helpful. Suggestions were reviewed and tested before implementation.
+
+## Architecture Overview
+
+Twiggy Genie follows a layered architecture in which the frontend communicates with the FastAPI backend, while the Gemini agent uses MCP tools to interact with backend services.
+
+```text
+User
+  |
+  v
+Web Interface (HTML, CSS, JavaScript)
+  |
+  v
+FastAPI Backend
+  |
+  v
+Gemini Conversational Agent
+  |
+  v
+MCP Tools (8 tools)
+  |
+  v
+Backend Services
+  |
+  v
+PostgreSQL Database
+```
+
+**Request flow:**
+1. The user submits a food-related request through the web interface.
+2. FastAPI handles the incoming request.
+3. The Gemini agent interprets the request and determines the appropriate action.
+4. MCP tools provide structured access to restaurant discovery, menus, carts and orders.
+5. Backend services perform authentication, safety checks, business logic and database operations.
+6. PostgreSQL stores user, restaurant, dish, cart and order data.
+
+
 
 ## Project Structure
 
@@ -299,50 +332,31 @@ python eval/run_eval.py --pause 30
 
 Results are saved in `eval/results.json`.
 
-### Evaluation status
+### Evaluation
+- Includes a 40-intent evaluation dataset.
+- Tests dietary restrictions, allergens, ordering, clarification and prompt-injection scenarios.
+- Records tool calls, latency, token usage, estimated cost and constraint violations.
 
-The evaluation suite contains 40 intents covering food preferences, allergen restrictions, clarification, cart operations, order confirmation and prompt-injection scenarios.
+## Evaluation Results
 
-Latest evaluation results (December 25, 2026):
-- Passed: 39/40 (97.5%)
-- Failed: 1
-- Constraint violations: 0
-- Average tool calls: 3.7
-- Average latency: 23.25 seconds
-- Estimated cost: $0.1001
+The evaluation suite was run against all 40 test intents on December 25, 2026.
 
-A separate multi-turn evaluation also passed all 3 steps:
-- Add one vegetarian dish under ₹300.
-- Increase its quantity to two.
-- Remove the dish from the cart.
+| Metric | Result |
+|---|---:|
+| Intents attempted | 40 |
+| Intents completed | 40 |
+| Passed | 39 |
+| Failed | 1 |
+| Success rate | 97.5% |
+| Constraint violations | 0 |
+| Average tool calls | 3.7 |
+| Average latency | 23.25 seconds |
+| Estimated cost | $0.1001 |
 
-The one failed intent involved the agent returning a fallback response. Evaluation results may vary depending on restaurant availability and external AI service reliability.
+Intent 33 (`egg fried rice please`) failed because the agent returned its fallback response after exhausting its tool attempts. The evaluator correctly counted this as a failure.
 
-## Deployment
+Results reflect one evaluation run; performance may vary across runs.
 
-The application is deployed on Render.
-
-**Live application:** https://twiggy-genie-uyp4.onrender.com
-
-**MCP endpoint:** https://twiggy-genie-uyp4.onrender.com/mcp
-
-### Render configuration
-
-Create a Render Web Service connected to the GitHub repository.
-
-| Setting | Value |
-|---|---|
-| Runtime | Python |
-| Build command | `pip install -r requirements.txt` |
-| Start command | `python -m uvicorn twiggy.api:app --host 0.0.0.0 --port $PORT` |
-
-Configure these environment variables in the Render dashboard:
-
-- `DATABASE_URL` — PostgreSQL connection string.
-- `GEMINI_API_KEY` — Google Gemini API key.
-- `GEMINI_MODEL` — `gemini-3.5-flash-lite`.
-
-After deployment, verify the application and MCP endpoint.
 
 ## Deployment
 
@@ -372,9 +386,6 @@ After deployment, verify the application and MCP endpoint.
 
 ## Future Improvements
 - Persistent conversational memory.
-- Live cart updates and improved cart interface.
-- Dedicated order tracking screen.
-- Richer restaurant and menu presentation.
 - Streaming AI responses.
 - Improved retry and error handling.
 - Concurrent request testing and database optimization.
